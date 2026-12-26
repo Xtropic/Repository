@@ -76,9 +76,9 @@ async function boot(): Promise<void> {
       const title = game.scenes.top instanceof TitleScene, at = scene.map.file.id; if (at !== place && !at.startsWith("gl-in-")) { place = at; shown = Math.min(shown, 75); } // (a house is not a new place)
       const clear = title || (game.scenes.top === scene && scene.canWalk() && !scene.panelUp); // never over a menu, a fight or a talk
       if (!clear || !padState.used || !audio.blocked || (!title && shown >= 90) || document.getElementById("pad-card")) { box.remove(); return; }
-      if (!title) shown++;
+      if (!title) shown += 0.2;
       box.style.cssText = corner + (title ? ";top:auto;bottom:5vh;max-width:50vw;font-size:3.2vh" : ""); if (!box.isConnected) document.body.append(box);
-    }, 1000);
+    }, 200);
   }
   // every menu answers every press
   const menuUp = (): boolean => { const t = game.scenes.top; return t === scene ? scene.panelUp : t instanceof BattleScene ? t.mode === "menu" || t.mode === "target" || t.mode === "over" : t instanceof TitleScene || t instanceof DuelScene || t instanceof GuideScene || (t instanceof ArmyScene && t.phase === "over"); };

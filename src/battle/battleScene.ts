@@ -274,10 +274,12 @@ export class BattleScene implements Scene {
           this.addFx({ kind: "grade", x: CW / 2, y: 31, text: "Umbrax will hit Lee hard this round. Brace, or knock him off balance!", col: "#f2e3c4", dur: 2.4, size: 5 });
         }
         this.say(`${u.name}'s turn`, true);
+        if (this.s.spark) { const at = this.groups(u).findIndex((g) => g.name === this.page); if (at < 0 || this.page === "Items" || this.page === "Council") this.cursor = 0; this.group = at < 0 || this.page === "Items" || this.page === "Council" ? 0 : at; } // the page he last chose from, by name (pages come and go); after a salve or a council call, back to his moves
         if (this.s.spark) { const gs = this.groups(u), li = gs.findIndex((g) => g.name === "Light"); if (li >= 0 && gs[li].ks.some((k) => k === "god.blast" || k === "god.rise" || k === "god.wave" || k === "god.spectrum") && this.s.spark.hero === u.id) { if (this.group !== li) this.cursor = 0; this.group = li; } }
         this.mode = "menu"; { const k = this.cmds(u)[this.cursor]; if (!k || this.isCmd(k)) this.cursor = 0; } this.choice = null; // a turn never starts on "Run": with the sock thrown and off the list, the next A ran away
         let waited = 0;
         while (!this.choice) { if (this.autoBattle && (waited += this.dt) > 0.35) this.choice = autoChoice(this.s, this.book, u); yield 0; }
+        if (this.s.spark) this.page = this.groups(u)[this.group]?.name ?? "Moves";
         this.mode = "busy";
         const c = this.choice as { skill: string; target: string }; this.coached(c.skill);
         if (c.skill === "run" || c.skill === "release") { if (yield* this.leave(c.skill)) return; continue; }
@@ -330,6 +332,7 @@ export class BattleScene implements Scene {
   }
   /** God Lee's move groups that have something in them right now. */
   private group = 0;
+  private page = "Moves";
   private groups(u: Unit): { name: string; ks: string[] }[] {
     const all = skillsFor(this.s, u, this.book), kindOf = (k: string) => this.book[k]?.kind;
     if (GODLEE && u.species && !u.bonded) { const items = all.filter((k) => this.s.pack[k] !== undefined && kindOf(k) === "heal"); return [{ name: "Moves", ks: all.filter((k) => !items.includes(k)) }, { name: "Items", ks: items }].filter((g) => g.ks.length); } // a critter's moves stay together

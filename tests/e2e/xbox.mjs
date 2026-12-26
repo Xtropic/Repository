@@ -15,7 +15,7 @@ const base = `http://127.0.0.1:${server.address().port}`;
 const fail = (m) => { console.error("FAIL:", m); process.exitCode = 1; }, ok = (m) => console.log("ok:", m), check = (c, m) => (c ? ok(m) : fail(m));
 mkdirSync("test-results", { recursive: true });
 const A = 0, B = 1, LB = 4, MENU = 9, DOWN = 13, RIGHT = 15;
-const browser = await chromium.launch(process.platform === "darwin" ? { channel: "chromium", args: ["--use-angle=metal"] } : {}); // a Mac draws with its graphics chip: several times faster
+const browser = await chromium.launch(process.platform === "darwin" ? { args: ["--use-angle=metal"] } : {}); // a Mac draws with its graphics chip: several times faster
 
 const open = async (path = "/?title") => {
   // PLAIN=1: as Lee's own console did on 24 December, with no "Xbox" in its name and a touch screen

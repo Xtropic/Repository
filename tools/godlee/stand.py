@@ -45,7 +45,7 @@ def add(G):
     for i, (x, y, look, nm, t) in enumerate(((18, 6, "scout", "A grey trooper", []), (20, 8, "scout", "A grey trooper", []), (19, 5, "fm-sled", "A grey sledge", []), (21, 7, "fm-sled", "A grey sledge", []))): put(f"gorge{i}", "gl-icegorge", x, y, look, t, {"stage": "g65"}, nm)
     put("oyun-kade", FM, 8, 12, "oyun", [say("oyun", "Sit still, Kade. Bandages don't tie themselves.")], {"stage": "g67"})
     # the patrol at the river crossing
-    for i, y in enumerate((5, 8)): put(f"patrol{i}", "gl-eastroad", 21, y, "scout", [], {"stage": "g81"}, "A grey trooper")
+    for i, y in enumerate((5, 8)): put(f"patrol{i}", "gl-eastroad", 21, y, "scout", [], {"stage": "g81", "not": "glPatrolGone"}, "A grey trooper")
     # the second Lantern Night: everybody the words name
     put("granny-ln2", PB, 13, 14, "granny", [say("granny", "Eat something! There's enough for the whole of Haloria. I made sure.")], {"stage": "g108"})
     put("grandad-ln2", PB, 14, 14, "grandad", [say("grandad", "Fourteenth hole, Charlee. Listen. This is the good bit.")], {"stage": "g108"})
@@ -58,10 +58,10 @@ def add(G):
     AR, QY, goto, fade = "gl-arena", "gl-quarry", G["goto"], G["fade"]
     # Daddy and Jude come down the quarry slope
     slip("star", "A lantern bobs down the quarry slope.", sett(glDadQuarry=True))
-    put("dad-quarry", QY, 6, 8, "dad", [say("dad", "Home. Bed. All of you.")], {"stage": "g6", "flag": "glDadQuarry"}); put("jude-quarry", QY, 6, 8, "jude", [say("jude", "Lead on, old chap!")], {"stage": "g6", "flag": "glDadQuarry"}); by["jude-quarry"]["up"] = 1.25
+    put("dad-quarry", QY, 5, 8, "dad", [say("dad", "Home. Bed. All of you.")], {"stage": "g6", "flag": "glDadQuarry"}); put("jude-quarry", QY, 5, 8, "jude", [say("jude", "Lead on, old chap!")], {"stage": "g6", "flag": "glDadQuarry"}); by["jude-quarry"]["up"] = 1.25
     # and at the contest, at the back of the crowd
     slip("contest", "At the back of the crowd, Jude stands up", sett(glJudeUp=True)); nots("dad", "glJudeUp"); nots("jude", "glJudeUp")
-    for who in ("dad", "jude"): put(f"{who}-crowd", PB, 14, 9, who, [], {"stage": "g3", "flag": "glJudeUp"})
+    for who in ("dad", "jude"): put(f"{who}-crowd", PB, 12, 11, who, [], {"stage": "g3", "flag": "glJudeUp"})
     by["jude-crowd"]["up"] = 1.25
     # behind the stands: Brakk with Midge, and Kade, then out on to the sand again
     slip("backstage", "Between rounds, Lee goes looking for water", fade("Behind the stands."), goto(AR, 10, 14, "left"), sett(glBackstage=True))

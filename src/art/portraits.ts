@@ -59,7 +59,7 @@ export function drawPortrait(g: CanvasRenderingContext2D, id: string, size: numb
       g.save(); g.globalCompositeOperation = "lighter"; g.fillStyle = gl; g.fillRect(0, 0, size, size); g.restore();
     }
     if (b.raw && key === id) { // no painted raw variant yet: wash the colour out of the plain one
-      g.save(); g.globalCompositeOperation = "saturation"; g.fillStyle = "rgba(128,128,128,.55)"; g.fillRect(0, 0, size, size); g.restore();
+      g.save(); g.globalCompositeOperation = "saturation"; g.fillStyle = `rgba(128,128,128,${id === "pip" ? 0.95 : 0.55})`; g.fillRect(0, 0, size, size); g.restore();
     }
     return;
   }

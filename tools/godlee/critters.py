@@ -68,6 +68,7 @@ RIVAL_NEWS = [
     (108, "Mine sleep all over the place again, upside down, feet everywhere. That's how I know it's really over."),
 ]
 def F(species, level, name): return dict(species=species, level=level, name=name)
+RING_AT = {"puddle-show": (11, 16), "kite-fair": (18, 12), "hammer-bout": (22, 10), "ember-cup": (13, 15), "frost-crown": (29, 13)}  # open ground, clear of the paths
 RINGS = [
     dict(id="puddle-show", name="The Puddlebrook Pet Show", where="Puddlebrook green", land="puddlebrook", map="gl-puddlebrook", needs=0, gives=1, fee=5, size=2,
          blurb="Mrs Crumb judges, and she is very strict about paws on the table. Three rounds on the green. Win them all and your critter is a Grub: the first rank of the Critter League.",
@@ -186,10 +187,10 @@ def add(G):
     # the Critter League's rings: a signpost in each host town opens that ring
     for r in RINGS:
         taken = [(a["x"], a["y"]) for a in actors if a["map"] == r["map"]]
-        at = spot_on(r["map"], taken, 1)
+        at = RING_AT.get(r["id"]) or spot_on(r["map"], taken, 1)
         if not at: continue
         S[f"ring.{r['id']}"] = [n(f"A roped ring and a chalk board: {r['name']}. Only critters in the ring: Lee calls the moves from behind the rope."), {"menu": f"tourney:{r['id']}"}]
-        actors.append(actor(f"ring-{r['id']}", r["map"], at[0], at[1], "glint", [G["run"](f"ring.{r['id']}")], {"flag": "glKind", **quiet(r["map"])}, r["name"]))
+        actors.append(actor(f"ring-{r['id']}", r["map"], at[0], at[1], "league-ring", [G["run"](f"ring.{r['id']}")], {"flag": "glKind", **quiet(r["map"])}, r["name"]))
     here = os.path.join(HERE, "..", "..", "data", "godlee")
     with open(os.path.join(here, "tournaments.json"), "w") as f:
         json.dump(dict(ranks=RANKS, rivalNews=[dict(since=a, text=b) for a, b in RIVAL_NEWS], events=[{**{k: v for k, v in r.items() if k not in ("map", "rounds")}, "rounds": [dict(name=nm, foes=foes) for nm, foes in r["rounds"]]} for r in RINGS]), f, indent=1); f.write("\n")

@@ -25,7 +25,7 @@ import { EXPEDITIONS, away, awayIds, cannotSend, odds, send } from "../kith/expe
 import { reachable } from "../command/diplomacy";
 import { DRILLS, cannotTrain, drillOf, drilledToday, energyOf, energyWord, hadTimeToday, keeperWarning, setDrill, spendTime, spiritsOf, spiritsWord, type Drill, type Outcome } from "../kith/training";
 import {
-  PENS, PENS_AT, ALL_JOBS, BUILDINGS, BUILDING_IDS, JOB_NAMES, RECIPES, bestJob, buildingFor, canRaise, forgeLevel, jobOf, levelOf, penChoices, penPlan,
+  PENS, PENS_AT, ALL_JOBS, BUILDINGS, BUILDING_IDS, JOB_NAMES, RECIPES, bestJob, buildingFor, canRaise, hasBuilders, forgeLevel, jobOf, levelOf, penChoices, penPlan,
   penSlots, recipesAt, setPenPlan, startRaise, supplies,
 } from "../base/base";
 
@@ -234,7 +234,7 @@ export class BasePanel {
         const b = BUILDING_IDS[this.i], c = canRaise(f, g.coin, b);
         if (!c.ok) { this.msg = c.why ?? ""; sfx.bump(); return; }
         g.coin = startRaise(f, g.coin, b); sfx.pickup();
-        this.msg = GODLEE ? `Building the ${c.level!.name.toLowerCase()}. ${Object.keys(f).some((k) => k.startsWith("base.job.") && f[k] === "build") ? "Friends set to Building work on it each day." : "Lee does a bit each day by himself. Choose Let a day pass."}` : `Building the ${c.level!.name.toLowerCase()}: ${c.level!.work} days of building work. Set people to Building on the People page.`;
+        this.msg = GODLEE ? `Building the ${c.level!.name.toLowerCase()}. ${hasBuilders(f) ? "Friends set to Building work on it each day." : "Lee does a bit each day by himself. Choose Let a day pass."}` : `Building the ${c.level!.name.toLowerCase()}: ${c.level!.work} days of building work. Set people to Building on the People page.`;
         return;
       }
       case "People": {

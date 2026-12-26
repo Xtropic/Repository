@@ -4913,6 +4913,11 @@
      134,
      134
     ]
+   },
+   "league-ring": {
+    "file": "league-ring.webp",
+    "h": 1.5,
+    "still": true
    }
   }
  },

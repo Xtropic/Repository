@@ -105,6 +105,7 @@ export class Atmosphere {
   /** A new map: find its lamps, fires and water once. */
   setMap(map: WorldMap): void {
     this.map = map; this.motes = [];
+    const open = (x: number, y: number): boolean => { for (let i = -1; i < 2; i++) for (let j = -1; j < 2; j++) { const k = map.kindAt(x + i, y + j); if (k && !WATER.has(k)) return false; } return true; }; // glints keep off the edges: the painted banks, piers and rocks lean over them
     this.lamps = []; this.fires = []; this.warmWater = []; this.water = []; this.grass = [];
     const warm = WARM.has(map.file.id) || !!map.file.warm; for (const v of map.file.vents ?? []) for (let i = 0; i < 9; i++) this.warmWater.push(v);
     for (let ty = 0; ty < map.height; ty++) for (let tx = 0; tx < map.width; tx++) {
@@ -115,7 +116,7 @@ export class Atmosphere {
         this.lamps.push({ ...l, x: tx * TILE + 8, y: ty * TILE + (k === "door" ? 2 : 8), seed: hash(tx, ty) * 100 });
       }
       if (k === "campfire" || k === "fire") this.fires.push([tx, ty]);
-      if (WATER.has(k)) { this.water.push([tx, ty]); if (warm) this.warmWater.push([tx, ty]); }
+      if (WATER.has(k)) { if (open(tx, ty)) this.water.push([tx, ty]); if (warm) this.warmWater.push([tx, ty]); }
       if (k === "boiler" && /^gl-(ch|eg)-/.test(map.file.id)) this.warmWater.push([tx, ty]); // Clanghammer's vents and kettles, Emberglen's hot pools
       if (k === "wetfloor" && warm && hash(tx, ty) > 0.85) this.warmWater.push([tx, ty]);
       if (GRASSY.has(k)) this.grass.push([tx, ty]);

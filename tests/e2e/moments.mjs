@@ -8,7 +8,7 @@ import { extname, join } from "node:path";
 const root = new URL("../../dist-godlee/", import.meta.url).pathname, types = { ".html": "text/html", ".js": "text/javascript", ".css": "text/css", ".json": "application/json" };
 const server = createServer(async (req, res) => { try { const p = join(root, decodeURIComponent(new URL(req.url, "http://x").pathname).replace(/\/$/, "/index.html")), b = await readFile(p); res.writeHead(200, { "content-type": types[extname(p)] ?? "application/octet-stream" }); res.end(b); } catch { res.writeHead(404); res.end(); } }).listen(0);
 const url = `http://127.0.0.1:${server.address().port}/`, fail = (m) => { console.error("FAIL:", m); process.exitCode = 1; };
-const browser = await chromium.launch(process.platform === "darwin" ? { channel: "chromium", args: ["--use-angle=metal"] } : {}); await mkdir("test-results", { recursive: true });
+const browser = await chromium.launch(process.platform === "darwin" ? { args: ["--use-angle=metal"] } : {}); await mkdir("test-results", { recursive: true });
 async function start(query, out) {
   const page=await browser.newPage({viewport:PART==="games2"?{width:800,height:450}:PART==="games"?{width:1280,height:720}:{width:1920,height:1080}});
   const errors=[]; page.on("pageerror",e=>errors.push(e.message)); page.on("console",m=>m.type()==="error"&&!/vo\/|packs\.json|favicon/.test(m.location()?.url??"")&&errors.push(m.text()+" "+(m.location()?.url??"")));
@@ -28,7 +28,7 @@ async function start(query, out) {
 const A=0,B=1,UP=12,DOWN=13,LEFT=14,RIGHT=15;
 const PART=process.argv[2]??"cuts"; // cuts, endings (moments-endings.mjs) games (moments-games.mjs) or games2: four runs, as one would be too long for a slow machine
 if(PART==="cuts"){ // the moments
-const ids="gl-morning,gl-greyship,gl-burst,gl-burst-ship,gl-burst-well,gl-race,gl-dock,gl-dome,gl-ordinary,gl-spark,gl-lamp,gl-blaze,gl-greyface,gl-lampdies,gl-reunion,gl-bridge,gl-bridge-dad,gl-asleep,gl-skye,gl-keep,gl-drained,gl-godlee,gl-mother,gl-doorway,gl-march,gl-spire,gl-beaten,gl-colours,gl-nanlight,gl-lanterns,gl-hatch,gl-slap,gl-starfall,gl-lantern".split(",");
+const ids="gl-morning,gl-greyship,gl-burst,gl-burst-ship,gl-burst-well,gl-race,gl-dock,gl-dome,gl-ordinary,gl-spark,gl-lamp,gl-blaze,gl-greyface,gl-lampdies,gl-hold,gl-reunion,gl-bridge,gl-bridge-dad,gl-asleep,gl-skye,gl-keep,gl-drained,gl-godlee,gl-mother,gl-doorway,gl-march,gl-spire,gl-beaten,gl-colours,gl-nanlight,gl-lanterns,gl-hatch,gl-slap,gl-starfall,gl-lantern".split(",");
 { const g=await start("?title&tv&cut","open"); for(let i=0;i<40&&await g.top()!=="title";i++) await g.wait(500); await g.wait(1500); await g.shot("title"); await g.btn(A); await g.wait(1200); await g.shot("difficulty"); await g.stop(); }
 const g=await start("?tv&cut","cut"); const {page,shot,wait,flags}=g;
 await wait(1500);

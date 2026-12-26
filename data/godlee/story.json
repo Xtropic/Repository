@@ -97842,8 +97842,8 @@
    "id": "ring-puddle-show",
    "map": "gl-puddlebrook",
    "x": 11,
-   "y": 12,
-   "look": "glint",
+   "y": 16,
+   "look": "league-ring",
    "talk": [
     {
      "run": "ring.puddle-show"
@@ -97857,9 +97857,9 @@
   {
    "id": "ring-kite-fair",
    "map": "gl-kitemeadow",
-   "x": 17,
+   "x": 18,
    "y": 12,
-   "look": "glint",
+   "look": "league-ring",
    "talk": [
     {
      "run": "ring.kite-fair"
@@ -97873,9 +97873,9 @@
   {
    "id": "ring-hammer-bout",
    "map": "gl-lowerworks",
-   "x": 19,
-   "y": 9,
-   "look": "glint",
+   "x": 22,
+   "y": 10,
+   "look": "league-ring",
    "talk": [
     {
      "run": "ring.hammer-bout"
@@ -97889,9 +97889,9 @@
   {
    "id": "ring-ember-cup",
    "map": "gl-emberglen",
-   "x": 15,
+   "x": 13,
    "y": 15,
-   "look": "glint",
+   "look": "league-ring",
    "talk": [
     {
      "run": "ring.ember-cup"
@@ -97905,9 +97905,9 @@
   {
    "id": "ring-frost-crown",
    "map": "gl-frostmoor",
-   "x": 28,
+   "x": 29,
    "y": 13,
-   "look": "glint",
+   "look": "league-ring",
    "talk": [
     {
      "run": "ring.frost-crown"
@@ -98043,7 +98043,7 @@
    "id": "q-peg",
    "map": "gl-puddlebrook",
    "x": 29,
-   "y": 13,
+   "y": 11,
    "look": "rc-peg",
    "talk": [
     {
@@ -98165,7 +98165,7 @@
   {
    "id": "q-fizz",
    "map": "gl-lowerworks",
-   "x": 24,
+   "x": 19,
    "y": 11,
    "look": "rc-fizz",
    "talk": [
@@ -99276,7 +99276,7 @@
   {
    "id": "q-tashi-fight",
    "map": "gl-kitemeadow",
-   "x": 29,
+   "x": 30,
    "y": 11,
    "look": "glint",
    "talk": [
@@ -99414,7 +99414,7 @@
   {
    "id": "q-beachkid-find",
    "map": "gl-emberglen",
-   "x": 7,
+   "x": 15,
    "y": 8,
    "look": "glint",
    "talk": [
@@ -99644,7 +99644,7 @@
   {
    "id": "q-fizz-fight",
    "map": "gl-lowerworks",
-   "x": 27,
+   "x": 28,
    "y": 3,
    "look": "glint",
    "talk": [
@@ -99759,7 +99759,7 @@
   {
    "id": "q-crumb-0",
    "map": "gl-puddlebrook",
-   "x": 15,
+   "x": 27,
    "y": 6,
    "look": "rc-crumb",
    "talk": [
@@ -100528,8 +100528,8 @@
   {
    "id": "q-bjarki-8",
    "map": "gl-emberglen",
-   "x": 28,
-   "y": 12,
+   "x": 29,
+   "y": 13,
    "look": "rc-bjarki",
    "talk": [
     {
@@ -100580,8 +100580,8 @@
   {
    "id": "q-sigga-9",
    "map": "gl-emberglen",
-   "x": 15,
-   "y": 8,
+   "x": 3,
+   "y": 10,
    "look": "rc-sigga",
    "talk": [
     {
@@ -111070,7 +111070,8 @@
    "look": "scout",
    "talk": [],
    "when": {
-    "stage": "g81"
+    "stage": "g81",
+    "not": "glPatrolGone"
    },
    "name": "A grey trooper"
   },
@@ -111082,7 +111083,8 @@
    "look": "scout",
    "talk": [],
    "when": {
-    "stage": "g81"
+    "stage": "g81",
+    "not": "glPatrolGone"
    },
    "name": "A grey trooper"
   },
@@ -111207,7 +111209,7 @@
   {
    "id": "dad-quarry",
    "map": "gl-quarry",
-   "x": 6,
+   "x": 5,
    "y": 8,
    "look": "dad",
    "talk": [
@@ -111224,7 +111226,7 @@
   {
    "id": "jude-quarry",
    "map": "gl-quarry",
-   "x": 6,
+   "x": 5,
    "y": 8,
    "look": "jude",
    "talk": [
@@ -111242,8 +111244,8 @@
   {
    "id": "dad-crowd",
    "map": "gl-puddlebrook",
-   "x": 14,
-   "y": 9,
+   "x": 12,
+   "y": 11,
    "look": "dad",
    "talk": [],
    "when": {
@@ -111254,8 +111256,8 @@
   {
    "id": "jude-crowd",
    "map": "gl-puddlebrook",
-   "x": 14,
-   "y": 9,
+   "x": 12,
+   "y": 11,
    "look": "jude",
    "talk": [],
    "when": {
@@ -156364,6 +156366,11 @@
   ],
   "patrolWon": [
    {
+    "set": {
+     "glPatrolGone": true
+    }
+   },
+   {
     "mood": ""
    },
    {
@@ -157334,72 +157341,35 @@
       "text": "Lee suddenly understands the door in the Gloam. Skarra made its password her old garden-gate routine. Some part of her wanted to be found."
      },
      {
-      "choose": "Skarra is shaking. What does Lee do?",
-      "options": [
+      "if": {
+       "flag": "glSavedCrew"
+      },
+      "then": [
        {
-        "label": "Talk to her",
-        "do": [
+        "choose": "Skarra is shaking. What does Lee do?",
+        "options": [
          {
-          "say": "rhea",
-          "text": "\"Skye. In Tidewhistle, your sailors were drowning. I went back for them. You saw. You were watching.\""
-         },
-         {
-          "say": "rhea",
-          "text": "\"You don't have to be grey. You were a girl at a garden gate. You still are.\""
-         },
-         {
-          "say": "",
-          "text": "Skarra's hands are shaking. Then, very slowly, she tips a hat that isn't there. She hops twice. She spins."
-         },
-         {
-          "say": "skye",
-          "text": "\"...Hmm.\""
-         },
-         {
-          "say": "",
-          "text": "Colour floods into her face: pink cheeks, freckles, red hair. She walks across the bridge into her father's arms, and they hold on like they will never let go."
-         },
-         {
-          "if": {
-           "flag": "glRefusedKade"
-          },
-          "then": [
+          "label": "Talk to her",
+          "do": [
+           {
+            "say": "rhea",
+            "text": "\"Skye. In Tidewhistle, your sailors were drowning. I went back for them. You saw. You were watching.\""
+           },
+           {
+            "say": "rhea",
+            "text": "\"You don't have to be grey. You were a girl at a garden gate. You still are.\""
+           },
            {
             "say": "",
-            "text": "Then Skye turns back, and takes something out of her coat pocket: the star-stone, grey and cold. She holds it out to Charlee. He takes it very gently in his mouth, and his tail goes like a windmill."
-           }
-          ]
-         },
-         {
-          "say": "",
-          "text": "Behind her, troopers lower their batons one by one. Half the Armada steps across the bridge after her."
-         },
-         {
-          "set": {
-           "glSkyeHome": true
-          }
-         },
-         {
-          "run": "toKeep"
-         }
-        ],
-        "when": {
-         "flag": "glSavedCrew"
-        }
-       },
-       {
-        "label": "She'll never listen. Fight.",
-        "do": [
-         {
-          "say": "",
-          "text": "Skarra's eyes go flat again. She raises her baton."
-         },
-         {
-          "battle": "gl-skarra9",
-          "win": [
+            "text": "Skarra's hands are shaking. Then, very slowly, she tips a hat that isn't there. She hops twice. She spins."
+           },
+           {
+            "say": "skye",
+            "text": "\"...Hmm.\""
+           },
            {
             "say": "",
-            "text": "Skarra sinks to her knees on the bridge, and her eyes close. She's not hurt: she's asleep, like someone who hasn't slept for twenty years."
+            "text": "Colour floods into her face: pink cheeks, freckles, red hair. She walks across the bridge into her father's arms, and they hold on like they will never let go."
            },
            {
             "if": {
@@ -157408,23 +157378,105 @@
             "then": [
              {
               "say": "",
-              "text": "Something rolls out of her coat pocket and clatters on the bridge: the star-stone, grey and cold. Charlee pounces on it before it can roll over the edge, tail going like a windmill."
+              "text": "Then Skye turns back, and takes something out of her coat pocket: the star-stone, grey and cold. She holds it out to Charlee. He takes it very gently in his mouth, and his tail goes like a windmill."
              }
             ]
            },
            {
             "say": "",
-            "text": "Mr Pottle picks her up as if she weighs nothing at all, and carries her back across the bridge."
+            "text": "Behind her, troopers lower their batons one by one. Half the Armada steps across the bridge after her."
            },
            {
             "set": {
-             "glSkyeAsleep": true
+             "glSkyeHome": true
             }
            },
            {
             "run": "toKeep"
            }
+          ],
+          "when": {
+           "flag": "glSavedCrew"
+          }
+         },
+         {
+          "label": "She'll never listen. Fight.",
+          "do": [
+           {
+            "say": "",
+            "text": "Skarra's eyes go flat again. She raises her baton."
+           },
+           {
+            "battle": "gl-skarra9",
+            "win": [
+             {
+              "say": "",
+              "text": "Skarra sinks to her knees on the bridge, and her eyes close. She's not hurt: she's asleep, like someone who hasn't slept for twenty years."
+             },
+             {
+              "if": {
+               "flag": "glRefusedKade"
+              },
+              "then": [
+               {
+                "say": "",
+                "text": "Something rolls out of her coat pocket and clatters on the bridge: the star-stone, grey and cold. Charlee pounces on it before it can roll over the edge, tail going like a windmill."
+               }
+              ]
+             },
+             {
+              "say": "",
+              "text": "Mr Pottle picks her up as if she weighs nothing at all, and carries her back across the bridge."
+             },
+             {
+              "set": {
+               "glSkyeAsleep": true
+              }
+             },
+             {
+              "run": "toKeep"
+             }
+            ]
+           }
           ]
+         }
+        ]
+       }
+      ],
+      "else": [
+       {
+        "say": "",
+        "text": "Skarra's eyes go flat again. She raises her baton."
+       },
+       {
+        "battle": "gl-skarra9",
+        "win": [
+         {
+          "say": "",
+          "text": "Skarra sinks to her knees on the bridge, and her eyes close. She's not hurt: she's asleep, like someone who hasn't slept for twenty years."
+         },
+         {
+          "if": {
+           "flag": "glRefusedKade"
+          },
+          "then": [
+           {
+            "say": "",
+            "text": "Something rolls out of her coat pocket and clatters on the bridge: the star-stone, grey and cold. Charlee pounces on it before it can roll over the edge, tail going like a windmill."
+           }
+          ]
+         },
+         {
+          "say": "",
+          "text": "Mr Pottle picks her up as if she weighs nothing at all, and carries her back across the bridge."
+         },
+         {
+          "set": {
+           "glSkyeAsleep": true
+          }
+         },
+         {
+          "run": "toKeep"
          }
         ]
        }

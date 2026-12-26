@@ -306,6 +306,17 @@ const reunion: CutDef = { id: "gl-reunion", hold: 1, shots: [
       for (let i = 0; i < 20; i++) { const k = (f.T * 0.25 + rnd(i, 1)) % 1; g.fillStyle = `rgba(255,224,140,${Math.sin(k * 3.14)})`; g.fillRect(60 + rnd(i, 2) * 200, 150 - k * 130, 1.2, 1.2); } }),
   ] },
 ] };
+const hold: CutDef = { id: "gl-hold", hold: 8, shots: [
+  { dur: 3.2, from: C(150, 92, 1.18), to: C(164, 92, 1.04), ease: "out", layers: [
+    L(0.6, (g) => { const h = g.createLinearGradient(0, -40, 0, VH + 40); h.addColorStop(0, "#16161e"); h.addColorStop(0.6, "#2c2d38"); h.addColorStop(1, "#1a1a22"); g.fillStyle = h; g.fillRect(-120, -80, VW + 240, VH + 160); g.strokeStyle = "rgba(8,8,14,0.7)"; g.lineWidth = 1.6; for (let i = -1; i < 6; i++) { g.beginPath(); g.moveTo(i * 74, -80); g.lineTo(i * 74, 146); g.stroke(); for (let k = 0; k < 7; k++) { g.fillStyle = "rgba(90,92,108,0.5)"; g.beginPath(); g.arc(i * 74 + 5, -10 + k * 24, 1.2, 0, 7); g.fill(); } } g.fillStyle = "#14141a"; g.fillRect(-120, 146, VW + 240, 120); }),
+    L(1, (g, f) => { const sw = Math.sin(f.T * 1.1) * 7; g.strokeStyle = "#0c0c12"; g.lineWidth = 1.4; g.beginPath(); g.moveTo(150, -60); g.lineTo(150 + sw, 26); g.stroke(); glow(g, 150 + sw, 34, 120, "rgba(255,196,110,0.34)"); orb(g, 150 + sw, 32, 3.4, "#ffe9b0", "rgba(255,190,90,0.7)", 16);
+      fig(g, "kade", 96, 176, 104, { filter: "brightness(0.72) saturate(0.7)" });
+      g.fillStyle = "#3a3442"; g.fillRect(52, 138, 76, 60); g.strokeStyle = "#1c1822"; g.lineWidth = 2; g.strokeRect(52, 138, 76, 60); g.beginPath(); g.moveTo(52, 152); g.lineTo(128, 152); g.moveTo(78, 138); g.lineTo(78, 198); g.moveTo(103, 138); g.lineTo(103, 198); g.stroke(); // he sits down behind the crates
+      g.fillStyle = "rgba(8,8,14,0.75)"; g.fillRect(186, 72, 78, 92); fig(g, "pip", 224, 162, 74, { filter: "grayscale(0.95) brightness(0.82)", rot: Math.sin(f.T * 1.3) * 0.02 });
+      g.strokeStyle = "#5c5e6c"; g.lineWidth = 3; for (let i = 0; i < 7; i++) { g.beginPath(); g.moveTo(186 + i * 13, 70); g.lineTo(186 + i * 13, 166); g.stroke(); } g.lineWidth = 5; g.strokeStyle = "#484a58"; g.strokeRect(184, 68, 82, 98); }),
+    L(0, (g) => wash(g, "rgba(20,16,40,0.2)")),
+  ] },
+] };
 const skye: CutDef = { id: "gl-skye", hold: 3, shots: [
   { dur: 4.6, from: C(170, 92, 1.32), to: C(160, 82, 1.02), bloom: 0.85, cues: [[1.1, () => sfx.heal()], [2, () => sfx.pickup()]], layers: [
     L(0.2, (g, f) => { sky(g, [[0, "#3c3a48"], [0.7, "#76727e"], [1, "#a8a2a4"]]); const k = smooth(1, 3.6, f.t); glow(g, 160, 96, 190, `rgba(255,190,120,${0.55 * k})`); }),
@@ -475,6 +486,6 @@ const slap: CutDef = { id: "gl-slap", hold: 2, shots: [
   ], over: (g, f) => words(g, f.t, "SLAP!", "", 244, 66, 30, { at: 0.02, col: "#ffd451" }) },
 ] };
 
-export const MOMENTS: CutDef[] = [morning, greyship, burst, race, dock, dome, ordinary, spark, lamp, blaze, greyface, lampdies, reunion, skye, godlee, colours, lanterns2, hatch, slap, burstShip, burstWell, greykeep, drained, bridge, bridgeDad, asleep, mother(true), mother(false), beaten, nanlight];
+export const MOMENTS: CutDef[] = [morning, greyship, burst, race, dock, dome, ordinary, spark, lamp, blaze, greyface, lampdies, hold, reunion, skye, godlee, colours, lanterns2, hatch, slap, burstShip, burstWell, greykeep, drained, bridge, bridgeDad, asleep, mother(true), mother(false), beaten, nanlight];
 /** Scenes painted afresh from the save each time, because who is in them depends on what Lee has done. */
 export const MADE: Record<string, (f: Flags) => CutDef> = { "gl-march": march, "gl-spire": spiretop };

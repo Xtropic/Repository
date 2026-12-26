@@ -314,7 +314,7 @@ export class ExploreScene implements Scene, StoryHost {
     if (!this.flags.stage) this.beginStory();
     this.world.addChild(this.ground, this.floods.under, this.steamLayer, this.paws, this.people, this.floods.over, this.beams.view, this.winds.view, this.atmos.air, this.fog, this.atmos.dark, this.atmos.glow, this.overlay);
     this.view.addChild(this.world, this.aurora.view, this.hud);
-    this.dialog = new DialogueBox(game.voices, (id) => game.buildFor(id));
+    this.dialog = new DialogueBox(game.voices, (id) => GODLEE && id === "pip" && /^g(79|8\d|90|91)$/.test(String(game.flags.stage)) ? { ...game.buildFor(id), raw: true } : game.buildFor(id)); // Pip has no colour while the Armada has her
     this.hud.addChild(this.atmos.vignette, this.objBack, this.wounds, this.needle, this.objective, this.chapter, this.meter, this.toastLabel, this.placeLabel, this.ledgerMark, this.ledgerSign, this.ledgerButton, this.banner, this.dialog.view, this.joins.view, this.cover, this.caption, this.company.view, this.notes.view, this.menuButton, this.guideButton, this.menu.view, this.base.view, this.shop.view, this.ring.view, this.namer.view);
     this.hud.addChild(this.joins.view); // a new friend's card shows over the ledger too (a baby born in the pens)
     this.menuButton.eventMode = "static"; this.menuButton.cursor = "pointer"; this.menuButton.alpha = 0.8;
@@ -1383,7 +1383,7 @@ export class ExploreScene implements Scene, StoryHost {
       }
       const top = Math.max(...t.rounds[i].foes.map((x) => x.level));
       const fight = () => this.startBattle(roundBattle(t, i, team, () => this.rng()), () => setTimeout(() => round(i + 1), 400),
-        () => { over(); this.runner.run([{ say: "", text: `Out in the ${t.rounds[i].name.toLowerCase()}. ${team.length === 1 ? team[0].name + " limps" : "Your kith limp"} out of the ring to a little applause.` },
+        () => { over(); this.runner.run([{ say: "", text: `Out in the ${t.rounds[i].name.toLowerCase().replace(/^the /, "")}. ${team.length === 1 ? team[0].name + " limps" : "Your kith limp"} out of the ring to a little applause.` },
           ...(GODLEE ? [{ say: "", text: `${top > Math.max(...team.map((k) => k.level)) ? `They were level ${top}. ` : ""}A few drills first will help (lighthouse ledger: Training). Good timing helps too.` }] : [])]); });
       if (t.rival && i === t.rounds.length - 1) { // the rival has her say before the final
         const wait = (): void => { if (this.runner.busy) setTimeout(wait, 150); else fight(); };
@@ -1875,7 +1875,7 @@ export class ExploreScene implements Scene, StoryHost {
       if (f.t > 0.9 && f.t < 1.8 && inp.wasPressed("confirm")) f.t = 1.8; // hurried on
       const a = f.t < 0.5 ? f.t / 0.5 : f.t < 2.0 ? 1 : Math.max(0, 1 - (f.t - 2.0) / 0.5);
       this.cover.alpha = a; this.caption.alpha = f.t < 0.6 ? 0 : f.t < 1.9 ? Math.min(1, (f.t - 0.6) / 0.3) : Math.max(0, 1 - (f.t - 1.9) / 0.3);
-      if (f.t >= 0.5) this.dropHeld();
+      if (f.done && f.t >= 0.5) this.dropHeld(); // only the picture from before the dark: one that came up during it stays
       if (f.t >= 1.8 && f.done) { const d = f.done; f.done = null; d(); }
       if (f.t >= 2.5) { this.fading = null; this.cover.alpha = 0; this.caption.alpha = 0; }
       return;

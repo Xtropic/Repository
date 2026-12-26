@@ -54,6 +54,7 @@ export const GODLEE_HOOKS: Hook[] = [
   { scene: "gl-greyface", script: "greyLighthouse", line: "A small girl. Grey from head to toe" },
   { scene: "gl-lampdies", script: "greyLighthouse", line: "swings round and points at the lighthouse" },
   // the Gloam, the Spire, home
+  { scene: "gl-hold", script: "kadeEyes", line: "Kade sits in the dark hold" },
   { scene: "gl-reunion", script: "cages", line: "He unlocks the big cage" },
   { scene: "gl-bridge", script: "bridge9", line: "Across the grey bridge, over a drop" },
   { scene: "gl-bridge-dad", script: "bridge9", line: "Mr Pottle walks past Lee" },

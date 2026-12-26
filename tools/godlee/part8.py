@@ -109,6 +109,7 @@ def add(G):
         ]),
     ]
     S["patrolWon"] = [
+        sett(glPatrolGone=True),
         mood(""),
         iff(AS_DOG, [
             n("The patrol scatters into the trees. Brakk dusts off his hands. Charlee is already sniffing round an old mound of earth just off the road, digging."),

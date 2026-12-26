@@ -136,6 +136,7 @@ export class LeeArmyScene extends ArmyScene {
     if (this.phase === "intro") { if (inp.wasPressed("confirm")) this.next(); return; }
     if (this.phase === "council" || (this.phase === "over" && this.clock - this.overAt >= 1.6)) { this.menu(); return; }
     if (this.phase === "over") return;
+    if (!this.paused) this.fieldFor += dt; // the row of buttons goes after a quarter of a minute, and comes back while he pauses
     const a = inp.axis(), cols = this.def.terrain[0].length, rows = this.def.terrain.length;
     if (a.x || a.y) { this.cur.on = true; const sp = (inp.isHeld("run") ? 24 : 13) * dt; this.cur.x = Math.max(0, Math.min(cols - 0.01, this.cur.x + a.x * sp)); this.cur.y = Math.max(0, Math.min(rows - 0.01, this.cur.y + a.y * sp)); }
     if (inp.wasPressed("confirm")) { if (performance.now() - this.spaceAt < 400) { this.spaceAt = -1e9; this.stop(); } else if (this.cur.on) this.order(this.cur.x, this.cur.y); }
@@ -369,9 +370,11 @@ export class LeeArmyScene extends ArmyScene {
     if (co.engaged > 0) { const e = live(this.s, "theirs").sort((a, b) => Math.hypot(a.x - co.x, a.y - co.y) - Math.hypot(b.x - co.x, b.y - co.y))[0], m = e ? matchUp(co.kind, e.kind) : 0; return m > 0 ? ["Good fight", GOOD] : m < 0 ? ["In a bad fight!", 0xffb060] : ["Fighting", 0xffffff]; }
     return co.order.dig ? ["Dug in", GOLD] : co.order.kind === "hold" ? ["Waiting for you", 0xffe39a] : ["On the way", 0xb8d8ff];
   }
+  private fieldFor = 0;
+  private get hinting(): boolean { return this.paused || this.fieldFor < 15; }
   private drawPanel(): void {
     const s = this.s, ours = s.cos.filter((c) => c.side === "ours" && c.state === "ok"), left = Math.ceil(timeLeft(s) / 5) * 5;
-    const key = [this.phase, this.introAt, this.focus, this.stepNo, this.sel, this.paused, this.speed, left, padState.used, s.ready > 0, s.power > 0, s.waiting.map((c) => c.id).join(), ours.map((c) => c.id + this.status(c)[0]).join(), this.stratagem.join(), JSON.stringify(this.officerOf), this.def.ours.map((c) => c.id).join(), this.phase === "over" && Math.min(4, Math.floor((this.clock - this.overAt) / 0.8))].join("|");
+    const key = [this.phase, this.introAt, this.focus, this.stepNo, this.sel, this.paused, this.hinting, this.speed, left, padState.used, s.ready > 0, s.power > 0, s.waiting.map((c) => c.id).join(), ours.map((c) => c.id + this.status(c)[0]).join(), this.stratagem.join(), JSON.stringify(this.officerOf), this.def.ours.map((c) => c.id).join(), this.phase === "over" && Math.min(4, Math.floor((this.clock - this.overAt) / 0.8))].join("|");
     if (key === this.key) return; this.key = key;
     this.panel.removeChildren().forEach((x) => x.destroy({ children: true })); this.spots = []; this.cardBars = []; this.trickBar = undefined; this.drawLesson(); this.bars.eventMode = "none";
     if (this.phase === "intro") this.drawIntro(); else if (this.phase === "council") this.drawCouncil(); else { const f = this.focus; if (this.phase === "over") this.focus = -1; this.drawCards(ours, left); if (this.phase === "over") { this.focus = f; this.spots = []; if (this.s.over !== "won" || this.clock - this.overAt >= 1.6) this.drawOver(); } } // only the result's own buttons take the focus
@@ -414,7 +417,7 @@ export class LeeArmyScene extends ArmyScene {
     if (st) { b -= 92; this.button("", x + 10, b, pw - 20, 84, () => this.trick(), ready); this.trickBar = { x: x + 18, y: b + 72, w: pw - 36, h: 7 };
       this.fit(this.txt(`${k("R", "Y")}${st.name}`, x + 20, b + 5, 19, ready ? GOLD : 0xa89878), pw - 40); const d = this.txt(this.s.over ? this.s.over === "won" ? this.sad ? "" : "Well done, everybody." : "Better luck next time." : this.s.power > 0 ? "It's working!" : ready ? st.effect.power!.does : "Getting ready again...", x + 20, b + 28, 16, ready || this.s.power > 0 ? 0xf2e3c4 : 0xa89878, false, pw - 40); d.style.lineHeight = 19; }
     if (this.paused && this.phase === "field" && !this.def.coach) { const p = this.txt("PAUSED: give your orders, then carry on", 0, fy + fh - 44, 24, 0xffffff, true, 0, 6); p.x = mx + fw / 2 - p.width / 2; }
-    if (this.phase === "field") { const hint = this.fit(this.txt(pad ? "Stick: move     A: pick, attack or go     RB: next company     Y: trick     X: pause" : device.taps ? "Tap a blue company, then where it should go, or who to attack" : "Arrows: move     Enter: pick, attack or go     Tab: next company     R: trick     Space: pause", 0, h - my - 24, 17, 0xfff4dc, true, 0, 4), fw - 10); hint.x = mx + fw / 2 - hint.width / 2; this.panel.addChildAt(new Graphics().roundRect(hint.x - 10, hint.y - 3, hint.width + 20, hint.height + 6, 8).fill({ color: 0x1a120c, alpha: 0.72 }), 0); }
+    if (this.phase === "field" && this.hinting) { const hint = this.fit(this.txt(pad ? "Stick: move     A: pick, attack or go     RB: next company     Y: trick     X: pause" : device.taps ? "Tap a blue company, then where it should go, or who to attack" : "Arrows: move     Enter: pick, attack or go     Tab: next company     R: trick     Space: pause", 0, h - my - 24, 17, 0xfff4dc, true, 0, 4), fw - 10); hint.x = mx + fw / 2 - hint.width / 2; this.panel.addChildAt(new Graphics().roundRect(hint.x - 10, hint.y - 3, hint.width + 20, hint.height + 6, 8).fill({ color: 0x1a120c, alpha: 0.72 }), 0); }
   }
   private card(c: Company, x: number, y: number, w: number, h: number): void {
     const on = c.id === this.sel, g = new Graphics().roundRect(x, y, w, h, 9).fill({ color: on ? 0x5a4420 : 0x241c14 }).stroke({ color: on ? GOLD : 0x5a4a2c, width: on ? 3 : 1.5 }); g.eventMode = "static"; g.cursor = "pointer";

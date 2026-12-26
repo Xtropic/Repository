@@ -136,6 +136,7 @@ def add(G):
     ]
 
     # ---------------- the grey bridge ----------------
+    def asked(ask, cond): return iff(cond, [ask], ask["options"][-1]["do"])  # a question with one answer is no question: straight on to the last one
     S["bridge9"] = [
         iff({"stage": "g93"}, [
             mood("skarra"),
@@ -150,7 +151,7 @@ def add(G):
             n("Commander Skarra goes completely still."),
             say("pottle", "Skye. It's Dad. You used to copy me at the gate. Every morning. Do you remember? Tip, hop, hop, spin."),
             n("Lee suddenly understands the door in the Gloam. Skarra made its password her old garden-gate routine. Some part of her wanted to be found."),
-            choose("Skarra is shaking. What does Lee do?",
+            asked(choose("Skarra is shaking. What does Lee do?",
                    when(opt("Talk to her", [
                        say(LEE, "Skye. In Tidewhistle, your sailors were drowning. I went back for them. You saw. You were watching."),
                        say(LEE, "You don't have to be grey. You were a girl at a garden gate. You still are."),
@@ -171,7 +172,7 @@ def add(G):
                            sett(glSkyeAsleep=True),
                            run("toKeep"),
                        ]},
-                   ])),
+                   ])), {"flag": "glSavedCrew"}),
         ]),
     ]
     S["toKeep"] = [

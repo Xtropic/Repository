@@ -55,7 +55,7 @@ export async function paintArmy(): Promise<void> {
     const url = `painted/army/${file}.webp`, img = (await Assets.load<Texture>(url)).source.resource as CanvasImageSource & { width: number; height: number };
     for (let y = 0; (y + 1) * h <= img.height; y++) for (let x = 0; (x + 1) * w <= img.width; x++) { const cv = document.createElement("canvas"); cv.width = w; cv.height = h; cv.getContext("2d")!.drawImage(img, x * w, y * h, w, h, 0, 0, w, h); put(cv, x, y); }
   };
-  await Assets.load<Texture>("painted/army/ground.webp").then((t) => setGrain(t.source.resource as HTMLImageElement)).then(() => Assets.unload("painted/army/ground.webp")).catch(() => undefined);
+  await Assets.load<Texture>("painted/army/ground.webp").then((t) => setGrain(t.source.resource as HTMLImageElement)).catch(() => undefined);
   await cut("soldiers", 160, 184, (cv, x, y) => { const t = Texture.from({ resource: cv, resolution: 4, autoGenerateMipmaps: true }); for (const stride of [true, false]) TEX.set(`${KINDS[x]}${SIDES[y]}${stride}`, t); });
   await cut("growth", 160, 160, (cv, x, y) => { GROWN.set(GROWS[y * 4 + x], Texture.from({ resource: cv, autoGenerateMipmaps: true })); });
 }

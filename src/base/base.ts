@@ -56,6 +56,9 @@ export const JOB_NAMES: Record<string, string> = {
 
 // ---- building ---------------------------------------------------------------------------------------------
 
+/** Somebody is set to Building. (Lee does a bit by himself when nobody is.) */
+export const hasBuilders = (f: Flags): boolean => Object.keys(f).some((k) => k.startsWith("base.job.") && f[k] === "build");
+
 export interface RaiseCheck { ok: boolean; why?: string; level?: Level; }
 /** Can building b be raised a level now? Only one thing is built at a time. */
 export function canRaise(f: Flags, coin: number, b: string): RaiseCheck {
@@ -64,7 +67,7 @@ export function canRaise(f: Flags, coin: number, b: string): RaiseCheck {
   if (!next) return { ok: false, why: `The ${B.name.toLowerCase()} is as good as it gets.` };
   if (GODLEE && b === "dock" && !f["chair.marisol"]) return { ok: false, why: "Nobody at the lighthouse has a boat to tie up yet.", level: next };
   const building = f["base.build"];
-  if (building) return { ok: false, why: `The builders are busy on the ${BUILDINGS[String(building)].name.toLowerCase()}.`, level: next };
+  if (building) return { ok: false, why: `${GODLEE && !hasBuilders(f) ? "Lee is still busy" : "The builders are busy"} on the ${BUILDINGS[String(building)].name.toLowerCase()}.`, level: next };
   if (next.recruits && num(f, "glRecruits") < next.recruits) return { ok: false, why: `Needs ${next.recruits} recruit${next.recruits === 1 ? "" : "s"} at the lighthouse; ${num(f, "glRecruits")} so far. Ask people you meet to join.`, level: next };
   if (coin < next.coin) return { ok: false, why: `Needs ${next.coin} coin; you have ${coin}.`, level: next };
   if (supplies(f) < next.supplies) return { ok: false, why: `Needs ${next.supplies} supplies; the stores hold ${supplies(f)}.`, level: next };

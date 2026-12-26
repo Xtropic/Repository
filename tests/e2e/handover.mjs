@@ -11,7 +11,7 @@ const server = createServer(async (q, r) => { try { const p = join(root, decodeU
 const url = `http://127.0.0.1:${server.address().port}/?title`, check = (c, m) => { if (c) console.log("ok:", m); else { console.error("FAIL:", m); process.exitCode = 1; } };
 mkdirSync("test-results", { recursive: true });
 // a Mac draws with its graphics chip: drawing on the processor makes each run several times slower
-const browser = await chromium.launch(process.platform === "darwin" ? { channel: "chromium", args: ["--use-angle=metal"] } : {}), errs = [], A = 0, B = 1, UP = 12, DOWN = 13;
+const browser = await chromium.launch(process.platform === "darwin" ? { args: ["--use-angle=metal"] } : {}), errs = [], A = 0, B = 1, UP = 12, DOWN = 13;
 const words = (p) => p.evaluate(() => { const out = []; const walk = (o) => { if (!o.visible || o.alpha === 0) return; if (typeof o.text === "string" && o.text) { const b = o.getBounds(); out.push({ t: o.text, x: b.x + b.width / 2, y: b.y + b.height / 2 }); } for (const c of o.children ?? []) walk(c); }; walk(window.__lull.game.app.stage); return out; });
 const ready = (p) => p.waitForFunction(() => window.__lull?.explore, null, { timeout: 120000 });
 const state = (p) => p.evaluate(() => { const g = window.__lull.game, e = window.__lull.explore(); return { coin: g.coin, flags: Object.keys(g.flags).length, gid: g.flags.gid, map: e.map, x: Math.round(e.x), y: Math.round(e.y), level: g.party.rhea?.level, mark: g.flags["test.mark"], top: g.scenes.top.id, hard: window.__lull.settings.get("difficulty") }; });

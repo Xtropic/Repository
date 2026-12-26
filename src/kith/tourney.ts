@@ -36,7 +36,7 @@ export const TOURNEYS = data.events as unknown as Tourney[];
 export function ringsClosing(f: Flags): string {
   const s = Number(String(f.stage ?? "").slice(1));
   if (!GODLEE || s < 64 || s > 65 || f["won.tourney.frost-crown"]) return "";
-  return "Every ring is open now, but only until Lee goes into the ice gorge. After that, they wait until the big battle is over.";
+  return "Every ring is open now. Win them before Lee goes on with his story: soon they shut, and it is a long wait until they open again.";
 }
 /** God Lee: what the rival has noticed lately, by how far the story has got ("g41" is 41); "" before there is any. */
 export const rivalNews = (stage: string): string => ((data as { rivalNews?: { since: number; text: string }[] }).rivalNews ?? []).filter((n) => Number(stage.slice(1)) >= n.since).pop()?.text ?? "";
