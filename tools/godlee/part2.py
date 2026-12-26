@@ -197,7 +197,7 @@ def add(G):
         mood("wonder"),
         n("Halfway through, Lee stops. He looks at his hands."),
         say(LEE, "Wait. It's not chores, is it? It's training. Balance, control, timing."),
-        n("Back at the shop, Nan Tilly puts down her cup with a clink."),
+        iff({"map": TS}, [], [n("Back at the shop, Nan Tilly puts down her cup with a clink.")]),  # two of the chores are in the shop: he's there already
         say("nan", "Most of them don't work that out till the ninth chore."),
         n("She smiles into her tea, just a little."),
         sett(glChoreRealised=True),

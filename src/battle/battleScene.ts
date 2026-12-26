@@ -610,7 +610,7 @@ export class BattleScene implements Scene {
       } else if (e.t === "bolt") {
         this.saving = false;
         const u = unit(this.s, e.id), v = this.vis.get(e.id)!; v.flee = true; this.co2.push(this.moveTo(u.id, u.at[0] - 140, u.at[1], 0.8));
-        this.addFx({ kind: "grade", x: this.pos(u)[0], y: this.top(u), text: GODLEE && u.id === "ash" ? "Back to the side!" : `${u.name} bolts`, col: "#c8b8a8", dur: 1.1, size: 6 });
+        if (!(GODLEE && u.id === "ash")) this.addFx({ kind: "grade", x: this.pos(u)[0], y: this.top(u), text: `${u.name} bolts`, col: "#c8b8a8", dur: 1.1, size: 6 }); // Charlee's dash back is told in the box below: words here crossed Lee's face
       } else if (e.t === "heal" || e.t === "steady") {
         const t = unit(this.s, e.target), [x, y] = this.pos(t);
         if (e.amt) this.addFx({ kind: "num", x, y: this.top(t) + 8, text: "+" + e.amt, col: "#a8e89a", dur: 1 });
@@ -952,6 +952,11 @@ export class BattleScene implements Scene {
       let yy = Math.max(y, lo); for (let i = 0, up = 1; i < 8; i++) { const o = hits(yy); if (!o) break; const over = o.y - (o.h + h) / 2 - 0.1; if (up && over >= lo) yy = over; else { up = 0; yy = o.y + (o.h + h) / 2 + 0.1; } }
       words.push({ x, y: yy, w, h }); return yy;
     };
+    // words are placed on the screen itself, like the meters, so none grows or slides off the edge while the camera leans in
+    const word = (t: string, x: number, y: number, size: number, col: string, a: number): void => {
+      const half = wide(t, size) / 2, lo = -this.ox / k + half, hi = (W - this.ox) / k - half, sx = x === CW / 2 ? x : (x * k * cz + tx - this.ox) / k, sy = x === CW / 2 ? y : (y * k * cz + ty - this.oy) / k, wx = lo < hi ? Math.max(lo, Math.min(hi, sx)) : sx;
+      g.save(); g.setTransform(1, 0, 0, 1, this.ox, this.oy); textFX(g, t, wx, clear(t, wx, sy, size), col, size, a); g.restore();
+    };
     for (const f of this.fx) {
       if (f.t < 0) continue;
       const p = f.t / f.dur;
@@ -967,8 +972,8 @@ export class BattleScene implements Scene {
       else if (f.kind === "flash") flashFX(g, CW, CH, f.col ?? "#fff", p);
       else if (f.kind === "note") { const e = p; noteFX(g, f.x + ((f.x2 ?? f.x) - f.x) * e, f.y + ((f.y2 ?? f.y) - f.y) * e - Math.sin(e * Math.PI) * 10, p); }
       else if (f.kind === "proj") { const x2 = f.x2 ?? f.x, y2 = f.y2 ?? f.y, arc = f.proj === "pot" ? 16 : f.proj === "stone" ? 6 : 3, x = f.x + (x2 - f.x) * p, y = f.y + (y2 - f.y) * p - Math.sin(p * Math.PI) * arc; const dy = (y2 - f.y) / Math.max(1, x2 - f.x) - Math.cos(p * Math.PI) * arc * Math.PI / Math.max(1, Math.abs(x2 - f.x)); projFX(g, f.proj ?? "stone", x, y, x2 >= f.x ? Math.atan(dy) : Math.PI + Math.atan(-dy)); }
-      else if (f.kind === "num") textFX(g, f.text ?? "", f.x, clear(f.text ?? "", f.x, f.y - p * 10, f.big ? 10 : 8), f.col ?? "#fff", f.big ? 10 : 8, p > 0.75 ? (1 - p) * 4 : 1);
-      else if (f.kind === "grade") textFX(g, f.text ?? "", f.x, clear(f.text ?? "", f.x, f.y - p * 5 + (f.x === CW / 2 && f.y < 30 ? this.upTop() * 0.7 : 0), f.size ?? 6), f.col ?? "#fff", f.size ?? 6, p > 0.8 ? (1 - p) * 5 : Math.min(1, p * 8));
+      else if (f.kind === "num") word(f.text ?? "", f.x, f.y - p * 10, f.big ? 10 : 8, f.col ?? "#fff", p > 0.75 ? (1 - p) * 4 : 1);
+      else if (f.kind === "grade") word(f.text ?? "", f.x, f.y - p * 5 + (f.x === CW / 2 && f.y < 30 ? this.upTop() * 0.7 : 0), f.size ?? 6, f.col ?? "#fff", p > 0.8 ? (1 - p) * 5 : Math.min(1, p * 8));
     }
     // timing ring: closes on the target, press as it meets the inner ring
     if (this.qte) {
@@ -983,7 +988,7 @@ export class BattleScene implements Scene {
     const up = this.upTop(), side = this.wide ? (this.ox - Math.max(8, this.inset.x) * (this.cv.width / this.game.width)) / k : 0;
     if (GODLEE && !this.teamOn()) { /* no critter beside Lee and no Charlee yet: no TEAM bar */ } else if (GODLEE) { textFX(g, "TEAM", 17 - side, 7 + up, s.bond >= 100 ? "#ffd890" : "#d8c8a0", 4.5); barFX(g, 30 - side, 6 + up, 38, s.bond / 100, s.bond >= 100 && ((T * 4) | 0) % 2 ? "#ffe0a0" : "#e0905a", 2); } else textFX(g, "CALL", 14, 7, s.bond >= 100 ? "#ffd890" : "#d8c8a0", 5); if (!GODLEE) barFX(g, 24, 6, 44, s.bond / 100, s.bond >= 100 && ((T * 4) | 0) % 2 ? "#ffe0a0" : "#e0905a", 2);
     if (s.phase !== "won" && !s.def.noRout && !(GODLEE && s.def.boss)) { const ny = this.wide ? 7 + up : this.inset.y ? 13 : 7, nx = this.wide ? side + 6 : 0; textFX(g, "NERVE", 198 + nx, ny, "#d8c8a0", 5); barFX(g, 210 + nx, ny - 1, 40, s.resolve / 100, "#d06a5a", 2); }
-    if (this.banner && (this.mode === "over" || !this.bigBanner())) { const b = this.banner, a = this.mode === "over" ? Math.min(1, b.t * 3) : b.t < 0.2 ? b.t * 5 : b.t > 1.8 ? Math.max(0, (2.2 - b.t) * 2.5) : 1; textFX(g, b.text, CW / 2, this.mode === "over" ? CH / 2 - 10 : 22 + up * 0.7, b.good ? "#ffe39a" : "#f2e3c4", this.mode === "over" ? 12 : 8, a); }
+    if (this.banner && (this.mode === "over" || !this.bigBanner())) { const b = this.banner, a = this.mode === "over" ? Math.min(1, b.t * 3) : b.t < 0.2 ? b.t * 5 : b.t > 1.8 ? Math.max(0, (2.2 - b.t) * 2.5) : 1; textFX(g, b.text, CW / 2, 22 + up * 0.7, /* the end words too: across the middle they covered Lee's face */ b.good ? "#ffe39a" : "#f2e3c4", this.mode === "over" ? 12 : 8, a); }
     g.setTransform(1, 0, 0, 1, 0, 0);
     if (this.impact) drawImpact(g, W, H, this.impact.x * cz * k + tx, this.impact.y * cz * k + ty, this.impact.t, this.impact.col);
     if (this.cut) drawCutIn(g, this.cv.width, this.cv.height, this.cut.c, this.cut.t);
@@ -1270,6 +1275,7 @@ function paintBattleBg(g: CanvasRenderingContext2D, pw: number, ph: number, soft
   if (soft) g.filter = `blur(${Math.max(1, Math.round(pw / 600))}px) saturate(1.08) brightness(0.92)`;
   g.drawImage(b.src, cx, cy, cw, chh, -pw * 0.02, -ph * 0.02, pw * 1.04, ph * 1.04);
   g.filter = "none";
+  if (b.dark) { g.globalAlpha = b.dark.alpha; g.fillStyle = `#${b.dark.color.toString(16).padStart(6, "0")}`; g.fillRect(0, 0, pw, ph); g.globalAlpha = 1; }
   const gr = g.createLinearGradient(0, 0, 0, ph);
   gr.addColorStop(0, "rgba(255,240,210,0.10)"); gr.addColorStop(0.55, "rgba(0,0,0,0)"); gr.addColorStop(1, "rgba(20,12,6,0.45)");
   g.fillStyle = gr; g.fillRect(0, 0, pw, ph);

@@ -7671,8 +7671,8 @@
   {
    "id": "kade-sm",
    "map": "gl-sunmarch",
-   "x": 3,
-   "y": 11,
+   "x": 4,
+   "y": 12,
    "look": "kade",
    "talk": [
     {
@@ -146491,8 +146491,16 @@
     "text": "\"Wait. It's not chores, is it? It's training. Balance, control, timing.\""
    },
    {
-    "say": "",
-    "text": "Back at the shop, Nan Tilly puts down her cup with a clink."
+    "if": {
+     "map": "gl-teashop"
+    },
+    "then": [],
+    "else": [
+     {
+      "say": "",
+      "text": "Back at the shop, Nan Tilly puts down her cup with a clink."
+     }
+    ]
    },
    {
     "say": "nan",
@@ -179954,8 +179962,15 @@
     "battle": "gl-tut-pillow"
    },
    {
-    "say": "dad",
-    "text": "\"Sid is down! He gives up. The pillow gives up too.\""
+    "if": {
+     "flag": "won.gl-tut-pillow"
+    },
+    "then": [
+     {
+      "say": "dad",
+      "text": "\"Sid is down! He gives up. The pillow gives up too.\""
+     }
+    ]
    },
    {
     "say": "mum",
@@ -180086,8 +180101,29 @@
     "battle": "gl-tut-sock"
    },
    {
-    "say": "stall",
-    "text": "\"Ha! He's gone all wobbly. Thanks, love. Come back any time.\""
+    "if": {
+     "flag": "won.gl-tut-sock"
+    },
+    "then": [
+     {
+      "say": "stall",
+      "text": "\"Ha! He's gone all wobbly. Thanks, love. Come back any time.\""
+     }
+    ],
+    "else": [
+     {
+      "if": {
+       "flag": "threw.sock"
+      },
+      "then": [
+       {
+        "say": "stall",
+        "text": "\"Ha! He's gone all wobbly. Thanks, love. Come back any time.\""
+       }
+      ],
+      "else": []
+     }
+    ]
    },
    {
     "set": {

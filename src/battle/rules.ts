@@ -396,7 +396,7 @@ function rescue(s: BattleState, c: Unit, by: Unit, ev: BattleEvent[], rng: Rng):
   c.benched = false; c.gone = false; c.rescued = true; c.hp = c.maxHp;
   if (lee) { const spots: [number, number][] = [[26, 6], [24, -12], [22, 18], [-20, 14], [-18, -8]].map(([dx, dy]) => [lee.at[0] + dx, lee.at[1] + dy]); c.at = spots.find((p) => s.units.every((o) => o === c || o === lee || !alive(o) || o.side !== "ally" || Math.hypot(o.at[0] - p[0], o.at[1] - p[1]) > 16)) ?? spots[0]; }
   ev.push({ t: "rescue", id: c.id, foe: by.id }); s.log.push(`${c.name} leaps in front of Lee and takes the blow!`);
-  if (alive(by)) ev.push({ t: "reaction", target: by.id, name: "Ear Glide Drop", note: `${c.name} spreads his ears, glides up and body-slams ${by.name}.` });
+  if (alive(by)) ev.push({ t: "reaction", target: by.id, name: "Ear Glide Drop", note: `${c.name} glides in on his ears. Body slam!` });
   if (alive(by)) hit(s, c, by, Math.round(roll(rng, [8, 12]) * (1 + 0.06 * Math.max(0, (lee?.level ?? 1) - 1))), ["Charlee hits back!"], ev, rng);
   c.benched = true; c.gone = true; ev.push({ t: "bolt", id: c.id }); s.log.push(`${c.name} dashes back to the side, panting. He can't do that again this fight!`);
 }

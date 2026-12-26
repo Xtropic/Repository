@@ -403,7 +403,11 @@ def art(A):
             x, y, a = r.uniform(.8, 7.4), r.uniform(.8, 6.4), r.uniform(0, 6.28); p = [(x * k, y * k)]
             for _j in range(6): a += r.uniform(-.5, .5); x += np.cos(a) * .38; y += np.sin(a) * .26; p.append((x * k, y * k))
             q.line(p, fill=(140, 176, 200, 255), width=6); q.line([(u + 4, v + 6) for u, v in p], fill=(244, 250, 254, 255), width=4)
-        soft(im, k, [((4.45 + np.sign(np.cos(a)) * abs(np.cos(a)) ** .42 * 4.3 * (1 + .015 * np.sin(5 * a))) * k, (3.7 + np.sign(np.sin(a)) * abs(np.sin(a)) ** .42 * 3.5) * k) for a in np.linspace(0, 6.283, 80)], .07)
+        # a shore that wanders, never a straight side: a rim of snow blown out over the ice, thicker here and thinner there
+        def shore(grow): return [((4.45 + np.sign(np.cos(a)) * abs(np.cos(a)) ** .66 * 4.15 * grow(a)) * k, (3.7 + np.sign(np.sin(a)) * abs(np.sin(a)) ** .66 * 3.4 * grow(a)) * k) for a in np.linspace(0, 6.2832, 240)]
+        edge = lambda a: 1.03 + .022 * np.sin(3 * a + 1) + .016 * np.sin(7 * a + 2) + .01 * np.sin(13 * a)
+        rim = Image.new("L", im.size, 255); ImageDraw.Draw(rim).polygon(shore(lambda a: edge(a) - .045 - .03 * np.sin(5 * a + .6) - .014 * np.sin(17 * a)), fill=0); im.paste((240, 246, 251), (0, 0), rim.filter(ImageFilter.GaussianBlur(k * .05)).point(lambda v: int(v * .92)))
+        soft(im, k, shore(edge), .05)
 
     @thing(4, 9)
     def icefall(im, d, k, _="1"):

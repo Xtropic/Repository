@@ -24,7 +24,7 @@ BUILDINGS = [
     ("hall", "Council hall", ["Two council calls a fight instead of one.", "Three council calls a fight."],
      [(150, 4), (300, 8)], (14, 14)),
     ("garden", "Herb garden", ["Pick 20 coin of herbs each time Lee's story moves on.", "40 coin and a salve.", "60 coin and two salves."],
-     [(50, 1), (120, 4), (220, 7)], (22, 4)),
+     [(50, 0), (120, 4), (220, 7)], (22, 4)),
     ("dock", "Ami's dock", ["Captain Ami's boat sails Lee to any land he has been to, and back."],
      [(120, 3)], (18, 19)), # on the wide end of the jetty: at (16, 18) it shut the only way to Kade's boat
 ]

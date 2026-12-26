@@ -69,9 +69,14 @@ async function boot(): Promise<void> {
   if (GODLEE) audio.start(); // straight away where the browser allows it (a new game loads the page afresh, and its first scene has music); otherwise the first press wakes it
   // Edge on an Xbox starts sound only after a click of its own pointer: a controller's buttons don't count there (Lee's Xbox, 24 December)
   if (GODLEE) {
-    const box = cornerCard(); let shown = 0;
+    const box = cornerCard(), corner = box.style.cssText; let shown = 0, place = "";
     box.innerHTML = "<b>Turn the sound on</b><br>1. Hold the Menu button and turn game controls off.<br>2. Point at this box and press A once.<br>3. Hold Menu again and choose Use game controls.";
-    setInterval(() => { if (padState.used && audio.blocked && shown < 90 && !document.getElementById("pad-card")) { shown++; if (!box.isConnected) document.body.append(box); } else box.remove(); }, 1000); // a minute and a half at most, so it can't stay in the way
+    setInterval(() => { // large on the title screen, clear of its choices; after a minute and a half in the game it only comes back for a quarter of a minute at each new place, so it can't stay in the way
+      const title = game.scenes.top instanceof TitleScene, at = scene.map.file.id; if (at !== place) { place = at; shown = Math.min(shown, 75); }
+      if (!padState.used || !audio.blocked || (!title && shown >= 90) || document.getElementById("pad-card")) { box.remove(); return; }
+      if (!title) shown++;
+      box.style.cssText = corner + (title ? ";top:auto;bottom:5vh;max-width:50vw;font-size:3.2vh" : ""); if (!box.isConnected) document.body.append(box);
+    }, 1000);
   }
   // every menu answers every press
   const menuUp = (): boolean => { const t = game.scenes.top; return t === scene ? scene.panelUp : t instanceof BattleScene ? t.mode === "menu" || t.mode === "target" || t.mode === "over" : t instanceof TitleScene || t instanceof DuelScene || t instanceof GuideScene || (t instanceof ArmyScene && t.phase === "over"); };

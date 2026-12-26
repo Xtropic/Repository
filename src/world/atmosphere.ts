@@ -153,6 +153,9 @@ export class Atmosphere {
     this.dark.visible = this.glow.visible = !!dark;
   }
 
+  /** How dark a fight out here is: dusk as it stands, night a little lighter than the map so nobody is lost in it. */
+  fightDark(): { color: number; alpha: number } | null { const { dark, light, outdoor } = this.mode; return dark && outdoor && (light === "dusk" || light === "night") ? { color: dark.color, alpha: Math.min(0.5, dark.alpha) } : null; }
+
   /** The vignette fills the screen. */
   resize(w: number, h: number): void { this.vignette.width = w; this.vignette.height = h; }
 
@@ -231,12 +234,12 @@ export class Atmosphere {
     }
     for (const m of this.motes) {
       const k = m.life / m.max, fade = Math.min(1, m.life * 4) * (1 - k);
-      if (m.kind === "ember") s.rect(m.x, m.y, 1, 1).fill({ color: k < 0.4 ? 0xffe08a : 0xff7a30, alpha: fade });
-      else if (m.kind === "fly") s.rect(m.x, m.y, 1, 1).fill({ color: 0xd8ff8a, alpha: fade * (0.5 + 0.5 * Math.sin(t * 6 + m.max * 9)) });
+      if (m.kind === "ember") s.circle(m.x, m.y, 0.5).fill({ color: k < 0.4 ? 0xffe08a : 0xff7a30, alpha: fade });
+      else if (m.kind === "fly") s.circle(m.x, m.y, 0.5).fill({ color: 0xd8ff8a, alpha: fade * (0.5 + 0.5 * Math.sin(t * 6 + m.max * 9)) });
       else if (m.kind === "steam") for (const s of [1, 0.75, 0.5, 0.25]) a.circle(m.x, m.y, (2.5 + k * 6) * s).fill({ color: 0xf2f4f6, alpha: 0.05 * fade });
-      else if (m.kind === "snow") a.rect(m.x, m.y, 1, 1).fill({ color: 0xffffff, alpha: 0.85 });
-      else if (m.kind === "ash") a.rect(m.x, m.y, 1, 1).fill({ color: 0x9a948e, alpha: 0.7 * fade });
-      else a.rect(m.x, m.y, 1, 1).fill({ color: 0xfff6d8, alpha: 0.35 * fade });
+      else if (m.kind === "snow") a.circle(m.x, m.y, 0.6).fill({ color: 0xffffff, alpha: 0.85 });
+      else if (m.kind === "ash") a.circle(m.x, m.y, 0.55).fill({ color: 0x9a948e, alpha: 0.7 * fade });
+      else a.circle(m.x, m.y, 0.45).fill({ color: 0xfff6d8, alpha: 0.35 * fade });
     }
   }
 }

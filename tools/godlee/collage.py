@@ -214,8 +214,45 @@ def shade_box(dr, x0, y0, x1, y1, base, top=None, edge=(40, 28, 18)):
     if top: dr.rectangle((x0 + 3, y0 + 3, x1 - 3, y0 + (y1 - y0) * 0.28), fill=top)
 
 
+def fencing(im, kind, x, y, w, h, region):
+    """A tile of rough timber fence: round rails and split posts, lit from above, with a grain, a soft shadow and (in the cold) a cap of snow.
+    Drawn four times too big and brought down, so its edges are as soft as the paintings round it."""
+    Z, M = 4, int(PX * .5); T = PX * Z; fat = max(1, 96 / PX); r = np.random.default_rng(int(x / PX) * 7919 + int(y / PX) * 104729)
+    lay = Image.new("RGBA", ((PX + 2 * M) * Z, (PX + 2 * M) * Z), (0, 0, 0, 0)); sha = lay.copy(); d = ImageDraw.Draw(lay); O = M * Z
+    wood = np.array((132, 96, 62) if region != "gloam" else (98, 98, 100), float); tone = lambda v: tuple(int(min(255, c)) for c in wood * v)
+    def beam(x0, y0, x1, y1, v=1.):  # a length of timber filling the box, shaded across its thickness, with a grain along it
+        x0, y0, x1, y1 = (O + c * T for c in (x0, y0, x1, y1)); long = x1 - x0 > y1 - y0; n = max(2, int(y1 - y0 if long else x1 - x0))
+        for i in range(n):
+            u = i / n; c = tone(v * ((1.3 - .75 * u) if long else (1.24 - .62 * abs(u - .3) - .25 * u)))
+            d.line((x0, y0 + i, x1, y0 + i) if long else (x0 + i, y0, x0 + i, y1), fill=c, width=1)
+        for _ in range(4 if long else 3):
+            u = r.uniform(.2, .85); a, b = sorted(r.uniform(0, 1, 2)); c = tone(v * r.choice((.55, .68, 1.35)))
+            d.line((x0 + (x1 - x0) * a, y0 + (y1 - y0) * u, x0 + (x1 - x0) * b, y0 + (y1 - y0) * u + r.uniform(-2, 2)) if long else (x0 + (x1 - x0) * u, y0 + (y1 - y0) * a, x0 + (x1 - x0) * u + r.uniform(-2, 2), y0 + (y1 - y0) * b), fill=c, width=2)
+        d.line((x0, y1, x1, y1), fill=(52, 34, 22), width=5)
+    def post(cx, top, foot):
+        t, l = .064 * fat + r.uniform(-.004, .01), r.uniform(-.012, .012); top += r.uniform(-.03, .02)
+        ImageDraw.Draw(sha).ellipse((O + (cx - .1) * T, O + (foot - .05) * T, O + (cx + .22) * T, O + (foot + .06) * T), fill=(20, 16, 26, 120))
+        d.polygon([(O + (cx + a) * T, O + b * T) for a, b in ((-t - .012 + l, top + .02), (l, top - .045), (t + .012 + l, top + .02), (t + .012, foot + .01), (-t - .012, foot + .01))], fill=(52, 34, 22))
+        beam(cx - t, top + .02, cx + t, foot, 1.04); d.polygon([(O + (cx + a) * T, O + b * T) for a, b in ((-t + l, top + .025), (l, top - .03), (t + l, top + .025))], fill=tone(1.42))
+        if region == "frost": d.ellipse((O + (cx - t * 1.25) * T, O + (top - .06) * T, O + (cx + t * 1.25) * T, O + (top + .035) * T), fill=(236, 243, 250))
+    if kind == "fence":
+        ImageDraw.Draw(sha).rectangle((O, O + .78 * T, O + T, O + .86 * T), fill=(20, 16, 26, 70))
+        for yy in (.45 - .042 * fat, .70 - .042 * fat):
+            beam(0, yy, 1.0, yy + .084 * fat)
+            if region == "frost": d.line([(O + i / 12 * T, O + (yy - .004 + .008 * np.sin(i * 1.9 + x)) * T) for i in range(13)], fill=(232, 240, 248), width=int(.026 * T))
+        post(6 / PX, .175, .87); post(6 / PX + .5, .175, .87)
+    else:  # running up the screen: one rail seen from above, and its posts standing in front of one another
+        ImageDraw.Draw(sha).rectangle((O + .56 * T, O, O + .68 * T, O + T), fill=(20, 16, 26, 70)); beam(.5 - .1 * fat, 0, .5 + .1 * fat, 1.0, .92)
+        if region == "frost": d.line((O + .46 * T, O, O + .46 * T, O + T), fill=(232, 240, 248), width=int(.05 * T))
+        post(.5, .0, .32); post(.5, .5, .82)
+    lay = Image.alpha_composite(sha.filter(ImageFilter.GaussianBlur(.035 * T)), lay).resize((PX + 2 * M, PX + 2 * M), Image.LANCZOS); im.alpha_composite(lay, (int(x) - M, int(y) - M))
+
+
 def draw_small(im, kind, x, y, w, h, region):
     """Paint one small solid thing in the box (pixels), on its own layer so shadows and highlights blend."""
+    if kind in ("fence", "vfence"): return fencing(im, kind, x, y, w, h, region)
+    if kind == "campfire":  # the kit's own fire, burning in its ring of stones
+        q = cityart.picture("made/firepit"); s = 1.2 * PX / q.width; q = q.resize((int(q.width * s), int(q.height * s)), Image.LANCZOS); return im.alpha_composite(q, (int(x + w / 2 - q.width / 2), int(y + h * .97 - q.height)))
     M, up = int(PX * 0.9), int(h * 1.3)
     layer = Image.new("RGBA", (int(w) + 2 * M, int(h) + 2 * M + up), (0, 0, 0, 0))
     tree_at[0] = int(x / PX) * 7919 + int(y / PX) * 104729  # every tree its own size, lean and green
@@ -363,18 +400,6 @@ def _draw(dr, kind, x, y, w, h, region):
             vx = x + w * (0.25 + i * 0.25)
             dr.ellipse((vx - 16, cy - 8, vx + 16, cy + 10), fill=(20, 18, 16))
             for j in range(4): dr.ellipse((vx - 26 + j * 4, cy - 40 - j * 26, vx + 26 - j * 2, cy - 4 - j * 26), fill=(240, 240, 240, 70 - j * 12))
-    elif kind == "vfence":
-        col = (128, 92, 58) if region != "gloam" else (96, 96, 98)
-        cx = x + w / 2
-        dr.line((cx - 6, y, cx - 6, y + h), fill=col, width=7); dr.line((cx + 6, y, cx + 6, y + h), fill=col, width=5)
-        for c in (y + h * 0.15, y + h * 0.65):
-            dr.rounded_rectangle((cx - 9, c - 6, cx + 9, c + 10), radius=3, fill=col, outline=(60, 40, 24), width=2)
-    elif kind == "fence":
-        col = (128, 92, 58) if region != "gloam" else (96, 96, 98)
-        dr.line((x, y + h * 0.45, x + w, y + h * 0.45), fill=col, width=7); dr.line((x, y + h * 0.7, x + w, y + h * 0.7), fill=col, width=7)
-        for c in np.arange(x + 6, x + w, PX * 0.5):
-            dr.rectangle((c, y + h * 0.75, c + 14, y + h * 0.85), fill=sh)
-            dr.rounded_rectangle((c - 5, y + h * 0.2, c + 6, y + h * 0.85), radius=3, fill=col, outline=(60, 40, 24), width=2)
     elif kind == "crate":
         s = min(w, h) * 0.8; cx, cy = x + w / 2, y + h / 2
         dr.ellipse((cx - s * 0.6, cy + s * 0.3, cx + s * 0.6, cy + s * 0.6), fill=sh)
@@ -394,12 +419,6 @@ def _draw(dr, kind, x, y, w, h, region):
         dr.ellipse((cx - 14, y + h - 10, cx + 14, y + h + 2), fill=sh)
         dr.line((cx, y - h * 0.9, cx, y + h - 4), fill=(80, 60, 40), width=6)
         dr.polygon([(cx, y - h * 0.9), (cx + w * 0.7, y - h * 0.7), (cx, y - h * 0.5)], fill=(200, 60, 50) if region != "gloam" else (150, 70, 66))
-    elif kind == "campfire":
-        cx, cy = x + w / 2, y + h / 2
-        for i in range(7):
-            a = i / 7 * 6.283; dr.ellipse((cx + np.cos(a) * w * 0.32 - 9, cy + np.sin(a) * h * 0.25 - 7, cx + np.cos(a) * w * 0.32 + 9, cy + np.sin(a) * h * 0.25 + 7), fill=(110, 104, 98), outline=(60, 56, 52))
-        dr.ellipse((cx - w * 0.22, cy - h * 0.18, cx + w * 0.22, cy + h * 0.18), fill=(255, 140, 40, 220))
-        dr.ellipse((cx - w * 0.12, cy - h * 0.12, cx + w * 0.12, cy + h * 0.08), fill=(255, 220, 120, 230))
     elif kind == "hay":
         cx, cy = x + w / 2, y + h / 2
         dr.ellipse((cx - w * 0.45, cy - h * 0.2, cx + w * 0.45, cy + h * 0.45), fill=sh)
@@ -459,6 +478,7 @@ def build(mid, pats):
     region, cuts = REGION.get(mid, ("puddle", [])); city = CITY.get(mid)
     raw = [[L.get(c, "grass") for c in r] for r in rows]
     for x, y, k in (city or {}).get("drawn", ()): raw[y][x] = k  # pines and ice, which the game knows as trees and planks
+    if any(i.get("pic") == "made/icelake" for i in (city or {}).get("items", ())): raw = [["snow" if k == "water" else k for k in r] for r in raw]  # the lake is laid on snow, or the old ice shows past its shore
     if city and "draw" in city: raw = [r[:] for r in city["draw"]]  # painted from its own plan (oldplaces.py): a rounder lake, a ragged snow line, the same way through
     if city:  # a way out looks like the stair, bridge or street that leads to it
         for y in range(th):

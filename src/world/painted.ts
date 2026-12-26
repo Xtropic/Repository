@@ -6,6 +6,7 @@
 //   - painted cut-out figures for whoever has one (Lee, Charlee, some townsfolk): a puppet whose legs walk.
 // Positions in the index are in "painting space" (the painting's own layout size, e.g. 1152 x 768); fronts and
 // foliage use the living demo's world units (painting space x S). Everything is scaled onto the map's tiles.
+import { device } from "../core/device";
 import { steady } from "../core/steady";
 import type { Cond } from "../story/story";
 import { Assets, Container, Graphics, Rectangle, Sprite, Texture, MeshPlane, DisplacementFilter } from "pixi.js";
@@ -206,7 +207,7 @@ export interface Fig { view: Container; body: Puppet; flip: number; base: number
 export interface Depth { view: Container; feet: number; }
 
 /** God Lee battles are fought on the painting of the place they start in: the last ground loaded, and where on it the hero stood. */
-export const battleBg = { src: null as CanvasImageSource | null, w: 0, h: 0, fx: 0.5, fy: 0.5 };
+export const battleBg = { src: null as CanvasImageSource | null, w: 0, h: 0, fx: 0.5, fy: 0.5, /** dusk or night outdoors: the fight is as dark as the place */ dark: null as { color: number; alpha: number } | null };
 
 // A city's pictures are big: they are let go once Lee has left, or walking round it would fill an Xbox's memory. But the same
 // place can be shown again at once (loading a save there, trying a fight again), so each picture counts who is using it and
@@ -282,7 +283,7 @@ export class PaintedPlace {
     const ax = (d.apron ?? 0) * sx, ay = (d.apron ?? 0) * sy;
     const res = (ground.source as unknown as { resource?: CanvasImageSource }).resource;
     if (res) { this.photo = { src: res, w: ground.source.width, h: ground.source.height }; battleBg.src = res; battleBg.w = ground.source.width; battleBg.h = ground.source.height; }
-    cameTo([d.ground, ...fronts.map((f) => f.f), ...foliage.map((f) => f.f), ...(d.builds ?? []).map((b) => b.file), ...(d.well ? ["well.webp"] : []), ...(d.flags?.length ? ["flag.webp"] : [])].map((f) => base + f));
+    cameTo([d.ground, ...fronts.map((f) => f.f), ...foliage.map((f) => f.f), ...(d.builds ?? []).map((b) => b.file), ...(d.well ? ["well.webp"] : []), ...(d.flags?.length ? ["flag.webp"] : [])].map((f) => base + f), device.tv ? 2 : 4); // each is held twice over, up to 160 MB for the biggest: a console keeps this place and the last
     this.apronFrac = { ax, ay, mw, mh };
     this.groundTex = ground;
     const g = new Sprite(ground); g.position.set(-ax, -ay); g.scale.set((mw + 2 * ax) / ground.width, (mh + 2 * ay) / ground.height); this.under.addChild(g);
@@ -325,7 +326,7 @@ export class PaintedPlace {
     if (d.well && wellTex) { const w = new Sprite(wellTex); this.wellSprite = w; w.anchor.set(0.5, 1); w.scale.set((76 / wellTex.width) * sx); w.position.set(d.well[0] * sx, d.well[1] * sy); this.depth.push({ view: w, feet: w.y }); }
     if (flagTex) (d.flags ?? []).forEach(([fx, fy], i) => {
       const plane = new MeshPlane({ texture: flagTex, verticesX: 12, verticesY: 8 }); const sc = (46 / flagTex.width) * sx;
-      plane.scale.set(sc); plane.x = fx * sx - 23 * sx; plane.y = fy * sy - flagTex.height * sc; this.depth.push({ view: plane, feet: fy * sy });
+      plane.scale.set(sc); plane.x = fx * sx - 23 * sx; plane.y = fy * sy - flagTex.height * sc; this.depth.push({ view: plane, feet: fy * sy }); this.flagsUp.push({ plane, tex: flagTex });
       const buf = plane.geometry.getBuffer("aPosition"), orig = Float32Array.from(buf.data as Float32Array), W = flagTex.width, H = flagTex.height;
       this.anim.push((_dt, t) => { const dd = buf.data as Float32Array; for (let k = 0; k < dd.length; k += 2) { const u = orig[k] / W, v = orig[k + 1] / H, wg = Math.max(0, Math.min(1, (u - 0.33) / 0.6)) * (v < 0.5 ? 1 : 0); dd[k + 1] = orig[k + 1] + Math.sin(t * 5 + u * 7 + i) * 6 * wg; dd[k] = orig[k] - wg * (1 - Math.cos(t * 5 + u * 7 + i)) * 2.5; } buf.update(); });
     });
@@ -442,10 +443,13 @@ export class PaintedPlace {
       }
     }
     if (!this.greys) return;
+    for (const f of this.flagsUp) f.plane.texture = this.greyK > 0.5 ? (f.grey ??= drainedCopy(f.tex) ?? f.tex) : f.tex; // a waving flag can't have a copy laid over it: it changes with the rest
     for (const { s, of } of this.greys) { s.position.copyFrom(of.position); s.scale.set((of.scale.x * of.texture.width) / s.texture.width, (of.scale.y * of.texture.height) / s.texture.height); s.rotation = of.rotation; s.visible = of.visible; s.alpha = this.greyK * of.alpha; }
     if (!this.greyK) { this.dropGreys(); if (this.photo) { battleBg.src = this.photo.src; battleBg.w = this.photo.w; battleBg.h = this.photo.h; } }
   }
+  private flagsUp: { plane: MeshPlane; tex: Texture; grey?: Texture }[] = [];
   private dropGreys(): void {
+    for (const f of this.flagsUp) { if (!f.plane.destroyed) f.plane.texture = f.tex; if (f.grey && f.grey !== f.tex) f.grey.destroy(true); f.grey = undefined; }
     for (const { s } of this.greys ?? []) { const i = this.depth.findIndex((d) => d.view === s); if (i >= 0) this.depth.splice(i, 1); s.destroy({ texture: true, textureSource: true }); }
     this.greys = null;
   }

@@ -126,7 +126,7 @@ def add(G):
         say("dad", "It's MY law. Sid, en garde!"),
         n("Daddy works Sid's pillow arm from behind like a puppet. Charlee wags so hard his whole back end wobbles."),
         {"battle": "gl-tut-pillow"},
-        say("dad", "Sid is down! He gives up. The pillow gives up too."),
+        iff({"flag": "won.gl-tut-pillow"}, [say("dad", "Sid is down! He gives up. The pillow gives up too.")]),  # not if Lee ran from him
         say("mum", "Right. Mayor first, pillows later."),
         sett(**{"tut.spar": True}),
         card("battles"),
@@ -163,7 +163,7 @@ def add(G):
         say("stall", "Pinchy hates smells. Throw this old sock at him. It's been in my boot all week."),
         say(LEE, "Ew. Brilliant."),
         {"battle": "gl-tut-sock"},
-        say("stall", "Ha! He's gone all wobbly. Thanks, love. Come back any time."),
+        *any_of([{"flag": "won.gl-tut-sock"}, {"flag": "threw.sock"}], [say("stall", "Ha! He's gone all wobbly. Thanks, love. Come back any time.")], []),  # not if Lee ran without throwing it
         sett(**{"tut.shop": True}),
         card("items"),  # he has just thrown something and run: those two go straight into the Guide
     ]

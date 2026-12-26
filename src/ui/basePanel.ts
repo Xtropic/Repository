@@ -754,7 +754,7 @@ export class BasePanel {
     if (next) {
       y += this.text(`Next: ${next.name}`, x, y, fs + 1, "#e0c070", true, w).height + 4;
       y += this.text(next.gives, x, y, fs - 1, "#d8ccb4", false, w).height + 4;
-      y += this.text(GODLEE ? `Costs ${next.coin} coin and needs ${next.recruits ?? 0} recruit${next.recruits === 1 ? "" : "s"}. Then the builders need to do ${next.work} work on it: more builders, fewer days.` : `Costs ${next.coin} coin and ${next.supplies} supplies, then ${next.work} days of building work.`, x, y, fs - 1, "#d8ccb4", false, w).height + 8;
+      y += this.text(GODLEE ? `Costs ${next.coin} coin${next.recruits ? ` and needs ${next.recruits} recruit${next.recruits === 1 ? "" : "s"}` : ""}. Then the builders need to do ${next.work} work on it: more builders, fewer days.` : `Costs ${next.coin} coin and ${next.supplies} supplies, then ${next.work} days of building work.`, x, y, fs - 1, "#d8ccb4", false, w).height + 8;
       const c = canRaise(f, g.coin, id);
       this.text(c.ok ? say("Enter to start building it.", "Tap it again to start building it.") : c.why ?? "", x, y, fs - 1, c.ok ? "#cfe8b0" : "#e8b8a0", false, w);
     } else this.text("Built as far as it goes.", x, y, fs - 1, "#bfae8e");

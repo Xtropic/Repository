@@ -214,7 +214,7 @@ export class ExploreScene implements Scene, StoryHost {
   private guideShown = "";
   private teachAt = 0;
   private menuButton = new Text({ text: "☰ Menu", style: { fontFamily: "Georgia, serif", fontSize: 16, fill: "#f2e3c4", dropShadow: { color: 0, distance: 1, blur: 3, alpha: 0.9 } } });
-  private map!: WorldMap;
+  map!: WorldMap;
   private game!: Game;
   private zoom = 1;
   private player = { x: 0, y: 0, facing: "down" as Facing, step: 0, moving: false, sprite: new Sprite() };
@@ -222,7 +222,7 @@ export class ExploreScene implements Scene, StoryHost {
   private shown: Shown[] = [];
   /** God Lee: a gold "SHOP" sign over each trader, so a player can tell who sells things. */
   private shopSigns: Text[] = [];
-  private followers: { id: string; look: string; sprite: Sprite; facing: Facing }[] = [];
+  private followers: { id: string; look: string; sprite: Sprite; facing: Facing; /** how far it has stepped aside for a talk */ aside?: [number, number] }[] = [];
   private trail: { x: number; y: number; facing: Facing }[] = [];
   private dialog!: DialogueBox;
   private lineDone: (() => void) | null = null;
@@ -370,7 +370,7 @@ export class ExploreScene implements Scene, StoryHost {
     this.map = new WorldMap(withWorks(file, this.flags)); this.works = worksKey(this.flags);
     if (this.loaded) resetPlace(file, this.story.actors, this.flags); this.loaded = true; /* not when a saved game opens: his cart, raft or crate must be just where he left it, or he could be stranded */ this.slip = slippery(file); this.map.apply(statesOn(file, this.where())); this.glide = null; this.rail = null; this.eye = null; this.looking = null; this.front = null;
     this.atmos.setMap(this.map); if (id === "gl-garden" && !this.flags.glQanat) this.atmos.dry();
-    if (inRoom(id)) this.banner.text = ""; // the street's name stays outside
+    if (from !== id) this.banner.text = ""; // the last place's name doesn't follow Lee into the next
     if (id === "thornwick" && raidDue(this.flags)) setTimeout(() => this.raidNow(), 1500);
     if (file.world) { const m = this.map; m.closed = (tx, ty) => closedAt(m, tx, ty, this.flags); }
     else {
@@ -882,7 +882,7 @@ export class ExploreScene implements Scene, StoryHost {
       addFoal: (k) => { this.game.kith[k.id] = k; this.checkJoins(); },
       retireKith: (id) => { const f = this.flags, sp = this.game.kith[id]?.species; if (sp) f[`seen.${sp}`] = true; /* the Critter Book never forgets a kind he has raised */ this.loseKith(id); f.company = this.joinedIds().filter((x) => x !== id).join(","); for (const x of Object.keys(f)) if ((x.startsWith("buddy.") && f[x] === id) || x === `drill.${id}`) delete f[x]; }, rng: () => this.rng(), passDay: () => this.waitDay(),
       company: () => this.joinedIds(), inParty: () => partyOf(this.flags), setTravelling: (id) => this.setTravelling(id), partyRoom: () => (GODLEE ? travelMost(this.flags) : Math.min(MAX_TRAVEL, rankOf(this.flags).party)), teamOnly: GODLEE && tab === "Party" && !this.atLighthouse(), teamSet: GODLEE ? () => this.teamSet() : undefined,
-      attend: (k, d, done) => { if (GODLEE && this.painted?.ready) { const [fx, fy] = this.painted.fracOf(this.player.x, this.player.y); battleBg.fx = fx; battleBg.fy = fy; } this.game.scenes.push(new TrainingScene(d, k, (score) => { const o = train(this.flags, k, d, score, true, this.rng); this.save("auto"); setTimeout(() => done(o), 0); return o; }, this.rng)); },
+      attend: (k, d, done) => { if (GODLEE && this.painted?.ready) { const [fx, fy] = this.painted.fracOf(this.player.x, this.player.y); battleBg.fx = fx; battleBg.fy = fy; battleBg.dark = this.atmos.fightDark(); } this.game.scenes.push(new TrainingScene(d, k, (score) => { const o = train(this.flags, k, d, score, true, this.rng); this.save("auto"); setTimeout(() => done(o), 0); return o; }, this.rng)); },
       officer: (id) => recruitAttrs(id, this.game.progress(id).level),
       lead: (realm, attack, done, back) => setTimeout(() => { // a kingdom battle Lee leads himself, renamed for the realm and as strong as the Armada there
         const r = REALM[realm], str = attack ? strength(this.flags, realm) : strength(this.flags, String(this.flags["kd.march"] ?? "").split(">")[0] || realm), lv = Math.max(6, Math.round(str * 1.1) + 2);
@@ -1235,7 +1235,7 @@ export class ExploreScene implements Scene, StoryHost {
 
   /** Puts a battle over the map; on a win, records it, shares out experience, and continues the story. */
   startBattle(which: string | BattleDef, onWin?: () => void, onLose?: () => void): void {
-    this.dropHeld();
+    this.dropHeld(); battleBg.dark = this.atmos.fightDark();
     const spot = this.painted?.def.fight, whole = this.painted?.photo;
     if (GODLEE && spot && this.painted?.ready && whole) { // in a city: a close view of open ground, not a slice of rooftops (paintBattleBg shows .42 of the width it's given)
       const d = this.painted.def, a = d.apron ?? 0, k = whole.w / (d.space[0] + 2 * a), w = 11 * k, h = (w * 9) / 16, c = document.createElement("canvas"); c.width = Math.round(w); c.height = Math.round(h);
@@ -1273,6 +1273,7 @@ export class ExploreScene implements Scene, StoryHost {
       onDone: (r, s) => {
         for (const [k, n] of Object.entries(s.used)) if (ITEMS[k]) this.game.flags[`have.${k}`] = Math.max(0, Number(this.game.flags[`have.${k}`] ?? 0) - n);
         this.setHealth(afterBattle(s));
+        if (GODLEE && s.used.sock) this.flags["threw.sock"] = true; // Mrs Haddock only says it worked if he threw it
         if (r !== "won") { this.refresh(); this.save("auto"); onLose?.(); return; } // ran, or let them go: nothing won, nothing learned
         if (typeof which === "string") this.game.flags[`won.${id}`] = true;
         // experience: every foe beaten, shared in full by each cast member who fought
@@ -1971,6 +1972,9 @@ export class ExploreScene implements Scene, StoryHost {
     this.arrived();
   }
 
+  /** Would somebody standing here be behind a building? */
+  private hiddenAt(x: number, y: number): boolean { return !!this.painted?.depth.some((d) => { if (d.feet <= y || !d.view.visible || !(d.view instanceof Sprite)) return false; const b = d.view, w = Math.abs(b.width), h = Math.abs(b.height), l = b.x - w * b.anchor.x, t = b.y - h * b.anchor.y; return w > 40 && x > l && x < l + w && y - 5 > t && y - 5 < t + h; }); }
+
   /** The trail point about `dist` pixels behind the player. */
   private behind(dist: number): { x: number; y: number; facing: Facing } | null {
     let d = 0, prev = { x: this.player.x, y: this.player.y };
@@ -2029,6 +2033,14 @@ export class ExploreScene implements Scene, StoryHost {
         const aboard = !!this.rail && !this.rail.solo; // in the cart with Lee: peering over the front, his feet and his shadow out of sight
         if (GODLEE && !aboard && Math.abs(fx - px) < 14 && py - fy > -14 && py - fy < 22) { const y = Math.max(fy, py - 4), to = [fx >= px ? 15 : -15, fx >= px ? -15 : 15].map((d) => px + d).find((x) => !this.wet(x, y)); if (to !== undefined) { fx = to; fy = y; } else if (Math.hypot(fx - px, fy - py) < 9) { const n = 14 + 10 * stood.length, y = [py - n, py + n].find((v) => !this.wet(px, v)); if (y !== undefined) { fx = px; fy = y; } } } // on a narrow jetty he walks behind Lee instead
         if (GODLEE && !aboard) { const side = fx >= px ? 14 : -14; for (let i = 0; i < 4 && stood.some(([x, y]) => Math.abs(x - fx) < 12 && Math.abs(y - fy) < 10); i++) { if (this.wet(fx + side, fy)) break; fx += side; } stood.push([fx, fy]); }
+        // in a talk nobody covers it: it steps clear of whoever is standing there, and out from behind a building to Lee's side
+        if (GODLEE && !aboard) {
+          const to: [number, number] = [0, 0], free = (x: number, y: number): boolean => !this.wet(x, y) && !this.hiddenAt(x, y) && Math.hypot(x - px, y - py) > 11
+            && !this.shown.some((n) => { if (n.a.look === "glint" || n.a.look === "note") return false; const [ax, ay] = feetOf(n.sprite.x, n.sprite.y); return Math.abs(ax - x) < 12 && Math.abs(ay - y) < 10; })
+            && !stood.slice(0, -1).some(([ax, ay]) => Math.abs(ax - x) < 12 && Math.abs(ay - y) < 10);
+          if (this.runner.busy && !p.moving && !free(fx, fy)) { const at = [[-15, -4], [15, -4], [-15, 8], [15, 8], [0, 14], [-29, -2], [29, -2], [-29, 10], [29, 10]].map(([dx, dy]) => [px + dx, py + dy]).find(([x, y]) => free(x, y)); if (at) { to[0] = at[0] - fx; to[1] = at[1] - fy; stood[stood.length - 1] = [at[0], at[1]]; } }
+          const a = f.aside ??= [0, 0], dx = to[0] - a[0], dy = to[1] - a[1], d = Math.hypot(dx, dy), k = d > 0.01 ? Math.min(1, (dt * 70) / d) : 1; a[0] += dx * k; a[1] += dy * k; fx += a[0]; fy += a[1];
+        }
         place(f.sprite, f.look, fx, fy, aboard ? p.facing : f.facing, !aboard && p.moving);
         const fig = this.figs.get(f.sprite); if (fig?.dog && fig.view.children[0]) fig.view.children[0].visible = !aboard;
       }

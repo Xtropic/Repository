@@ -329,6 +329,7 @@ export function checkStory(s: Story, maps: Set<string>, battles: Set<string>): s
   const errs: string[] = [];
   const walk = (steps: Step[] | undefined, where: string): void => {
     for (const st of steps ?? []) {
+      if (Array.isArray(st)) { errs.push(`${where}: a list inside the list of steps, which the game skips`); continue; }
       if ("run" in st && !s.scripts[st.run]) errs.push(`${where}: no script ${st.run}`);
       if ("goto" in st && !maps.has(st.goto.map)) errs.push(`${where}: no map ${st.goto.map}`);
       if ("battle" in st && !battles.has(st.battle)) errs.push(`${where}: no battle ${st.battle}`);

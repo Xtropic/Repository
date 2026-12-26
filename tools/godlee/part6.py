@@ -342,7 +342,7 @@ def add(G):
     actors.extend([
         actor("still", LH, 9, 12, "glint", [run("still")], {"stage": "g60", "not": "glStill"}, "Lee's workshop crate"),
         actor("azar", SM, 15, 7, "azar", [run("azarGo")], {"stage": SUN}, "Speedy Azar"),
-        actor("kade-sm", SM, 3, 11, "kade", [say("kade", "It's so hot my eyebrows are sweating.")], {"stage": SUN}),
+        actor("kade-sm", SM, 4, 12, "kade", [say("kade", "It's so hot my eyebrows are sweating.")], {"stage": SUN}),
         actor("sm1", SM, 13, 12, "sm-man3", [say("sunfolk", "The towers catch the wind at the top and send it down into the house. Cool as a cave inside.")], {"stage": SUN}, "A Sunmarcher"),
         actor("azar-meets", SM, 4, 10, "azar", [], {"flag": "azar.meets"}, "Speedy Azar"),
         actor("sm3", SM, 13, 9, "sm-woman1", [say("sunfolk", "I'm fourteenth in the queue. For an empty well. I like to be early.")], {"stage": "g61"}, "A Sunmarcher"),
