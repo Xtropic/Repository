@@ -15,6 +15,15 @@ function noise(seed: number): (x: number, y: number) => number {
   };
 }
 
+/** The painted grain (tools/godlee/armyground.py): grey squares side by side, one for each stuff the ground is made of. */
+const GRAIN = 640, STUFF = { grass: 0, earth: 1, stone: 2, sand: 3, paving: 4, water: 5 };
+let grain: Uint8Array | undefined;
+export function setGrain(img: CanvasImageSource & { width: number; height: number }): void {
+  const cv = document.createElement("canvas"); cv.width = GRAIN * 6; cv.height = GRAIN; const g = cv.getContext("2d", { willReadFrequently: true })!; g.imageSmoothingQuality = "high"; g.drawImage(img, 0, 0, cv.width, cv.height);
+  const d = g.getImageData(0, 0, cv.width, cv.height).data; grain = new Uint8Array(cv.width * GRAIN); for (let i = 0; i < grain.length; i++) grain[i] = d[i * 4]; cv.width = cv.height = 0;
+}
+const OPEN: Record<string, keyof typeof STUFF> = { harbour: "paving", cobble: "paving", soot: "paving", rust: "earth", cliff: "stone", rock: "stone", ember: "stone", ash: "stone", cinder: "stone", gloam: "stone", snow: "sand", wolf: "sand", ice: "sand", deepice: "sand", lagoon: "sand", reef: "sand", sand: "sand", red: "sand", gold: "sand" };
+
 /** The ground as a picture `w` x `h`, with the field's top left cell at (ox, oy) and cells `cell` wide. */
 export function paintGround(def: ArmyDef, L: Look, w: number, h: number, ox: number, oy: number, cell: number): HTMLCanvasElement {
   const cv = document.createElement("canvas"); cv.width = w; cv.height = h;
@@ -29,7 +38,8 @@ export function paintGround(def: ArmyDef, L: Look, w: number, h: number, ox: num
     return (m[i] * (1 - u) + m[i + 1] * u) * (1 - v) + (m[i + W + 2] * (1 - u) + m[i + W + 3] * u) * v;
   };
   const n1 = noise(W * H + rows.join("").length + L.speck % 97), G = L.ground, open = rgb(G.open), speck = rgb(L.speck), C = { hill: rgb(G.hill), hillE: rgb(L.edge.hill), road: rgb(G.road), water: rgb(G.water), waterE: rgb(L.edge.water), ford: rgb(G.ford), yard: rgb(G.yard), leaf: rgb(L.leaf) };
-  const px = [0, 0, 0];
+  const px = [0, 0, 0], base = STUFF[OPEN[def.look ?? ""] ?? "grass"];
+  const rub = (stuff: number, i: number, j: number): number => grain ? (grain[(j % GRAIN) * GRAIN * 6 + stuff * GRAIN + (i % GRAIN)] - 128) / 128 : 0;
   const mix = (c: [number, number, number], a: number): void => { px[0] += (c[0] - px[0]) * a; px[1] += (c[1] - px[1]) * a; px[2] += (c[2] - px[2]) * a; };
   const step = (a: number, b: number, v: number): number => { const t = Math.max(0, Math.min(1, (v - a) / (b - a))); return t * t * (3 - 2 * t); };
   for (let j = 0; j < h; j++) for (let i = 0; i < w; i++) {
@@ -37,7 +47,7 @@ export function paintGround(def: ArmyDef, L: Look, w: number, h: number, ox: num
     const big = n1(cx * 0.45 + 9, cy * 0.45 + 3), mid = n1(cx * 1.7 + 31, cy * 1.7 + 5), fine = n1(cx * 9, cy * 9);
     const x = cx + (mid - 0.5) * 0.42, y = cy + (n1(cx * 1.6 + 77, cy * 1.6 + 41) - 0.5) * 0.42;
     px[0] = open[0]; px[1] = open[1]; px[2] = open[2];
-    mix(speck, step(0.62, 0.95, big) * 0.35 + (fine > 0.88 ? 0.35 : 0));
+    mix(speck, step(0.62, 0.95, big) * 0.35 + (fine > 0.88 && !grain ? 0.35 : 0));
     const yd = at(yard, x, y); if (yd > 0.4) mix(C.yard, step(0.44, 0.56, yd) * 0.85);
     const wd = at(wood, x, y); if (wd > 0.3) mix(C.leaf, step(0.3, 0.7, wd) * 0.38);
     const rd = at(road, x, y); if (rd > 0.35) mix(C.road, step(0.38, 0.55, rd) * 0.9);
@@ -52,7 +62,8 @@ export function paintGround(def: ArmyDef, L: Look, w: number, h: number, ox: num
       mix([255, 255, 255], step(0.34, 0.46, wt) * 0.12); // damp edge
       if (wt > 0.45) { mix(C.waterE, step(0.45, 0.5, wt)); mix(C.water, step(0.52, 0.66, wt)); if (Math.abs(n1(cx * 1.1, cy * 3.4) - 0.5) < 0.035) mix(C.waterE, 0.32); const fd = at(ford, x, y); if (fd > 0.3) mix(C.ford, step(0.35, 0.6, fd) * 0.85); }
     }
-    const shade = 0.93 + fine * 0.07 + (mid - 0.5) * 0.09, k = (j * w + i) * 4;
+    const stuff = wt > 0.5 && at(ford, x, y) < 0.45 ? STUFF.water : rd > 0.46 ? STUFF.earth : yd > 0.5 ? STUFF.paving : hl > 0.45 && base === STUFF.grass ? STUFF.grass : hl > 0.45 ? STUFF.stone : base;
+    const shade = (0.93 + fine * (grain ? 0.02 : 0.07) + (mid - 0.5) * 0.09) * (1 + rub(stuff, i, j) * 0.62), k = (j * w + i) * 4;
     D[k] = px[0] * shade; D[k + 1] = px[1] * shade; D[k + 2] = px[2] * shade; D[k + 3] = 255;
   }
   g.putImageData(img, 0, 0);

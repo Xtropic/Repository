@@ -275,7 +275,7 @@ export class BattleScene implements Scene {
         }
         this.say(`${u.name}'s turn`, true);
         if (this.s.spark) { const gs = this.groups(u), li = gs.findIndex((g) => g.name === "Light"); if (li >= 0 && gs[li].ks.some((k) => k === "god.blast" || k === "god.rise" || k === "god.wave" || k === "god.spectrum") && this.s.spark.hero === u.id) { if (this.group !== li) this.cursor = 0; this.group = li; } }
-        this.mode = "menu"; this.cursor = Math.min(this.cursor, this.cmds(u).length - 1); this.choice = null;
+        this.mode = "menu"; { const k = this.cmds(u)[this.cursor]; if (!k || this.isCmd(k)) this.cursor = 0; } this.choice = null; // a turn never starts on "Run": with the sock thrown and off the list, the next A ran away
         let waited = 0;
         while (!this.choice) { if (this.autoBattle && (waited += this.dt) > 0.35) this.choice = autoChoice(this.s, this.book, u); yield 0; }
         this.mode = "busy";

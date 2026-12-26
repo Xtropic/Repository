@@ -58,7 +58,11 @@ def add(G):
     AR, QY, goto, fade = "gl-arena", "gl-quarry", G["goto"], G["fade"]
     # Daddy and Jude come down the quarry slope
     slip("star", "A lantern bobs down the quarry slope.", sett(glDadQuarry=True))
-    put("dad-quarry", QY, 7, 8, "dad", [say("dad", "Home. Bed. All of you.")], {"stage": "g6", "flag": "glDadQuarry"}); put("jude-quarry", QY, 8, 9, "jude", [say("jude", "Lead on, old chap!")], {"stage": "g6", "flag": "glDadQuarry"})
+    put("dad-quarry", QY, 6, 8, "dad", [say("dad", "Home. Bed. All of you.")], {"stage": "g6", "flag": "glDadQuarry"}); put("jude-quarry", QY, 6, 8, "jude", [say("jude", "Lead on, old chap!")], {"stage": "g6", "flag": "glDadQuarry"}); by["jude-quarry"]["up"] = 1.25
+    # and at the contest, at the back of the crowd
+    slip("contest", "At the back of the crowd, Jude stands up", sett(glJudeUp=True)); nots("dad", "glJudeUp"); nots("jude", "glJudeUp")
+    for who in ("dad", "jude"): put(f"{who}-crowd", PB, 14, 9, who, [], {"stage": "g3", "flag": "glJudeUp"})
+    by["jude-crowd"]["up"] = 1.25
     # behind the stands: Brakk with Midge, and Kade, then out on to the sand again
     slip("backstage", "Between rounds, Lee goes looking for water", fade("Behind the stands."), goto(AR, 10, 14, "left"), sett(glBackstage=True))
     put("brakk-back", AR, 8, 13, "brakk", [], {"stage": "g27", "flag": "glBackstage"}); put("midge-back", AR, 7, 14, "hg-twin1", [], {"stage": "g27", "flag": "glBackstage"}, "Midge")

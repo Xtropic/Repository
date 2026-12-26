@@ -3583,6 +3583,9 @@
      "g3",
      "g8",
      "g9"
+    ],
+    "not": [
+     "glJudeUp"
     ]
    }
   },
@@ -3601,6 +3604,9 @@
     "stage": [
      "g2",
      "g3"
+    ],
+    "not": [
+     "glJudeUp"
     ]
    }
   },
@@ -3625,8 +3631,8 @@
   {
    "id": "bertram",
    "map": "gl-puddlebrook",
-   "x": 18,
-   "y": 12,
+   "x": 20,
+   "y": 11,
    "look": "bertram-hat",
    "talk": [
     {
@@ -111201,7 +111207,7 @@
   {
    "id": "dad-quarry",
    "map": "gl-quarry",
-   "x": 7,
+   "x": 6,
    "y": 8,
    "look": "dad",
    "talk": [
@@ -111218,8 +111224,8 @@
   {
    "id": "jude-quarry",
    "map": "gl-quarry",
-   "x": 8,
-   "y": 9,
+   "x": 6,
+   "y": 8,
    "look": "jude",
    "talk": [
     {
@@ -111230,7 +111236,33 @@
    "when": {
     "stage": "g6",
     "flag": "glDadQuarry"
+   },
+   "up": 1.25
+  },
+  {
+   "id": "dad-crowd",
+   "map": "gl-puddlebrook",
+   "x": 14,
+   "y": 9,
+   "look": "dad",
+   "talk": [],
+   "when": {
+    "stage": "g3",
+    "flag": "glJudeUp"
    }
+  },
+  {
+   "id": "jude-crowd",
+   "map": "gl-puddlebrook",
+   "x": 14,
+   "y": 9,
+   "look": "jude",
+   "talk": [],
+   "when": {
+    "stage": "g3",
+    "flag": "glJudeUp"
+   },
+   "up": 1.25
   },
   {
    "id": "brakk-back",
@@ -144533,6 +144565,11 @@
    },
    {
     "mood": "jude"
+   },
+   {
+    "set": {
+     "glJudeUp": true
+    }
    },
    {
     "say": "",

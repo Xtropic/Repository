@@ -635,7 +635,7 @@ actors = [
     actor("dad", "gl-puddlebrook", 8, 9, "dad", [run("dad")], DAY),
     actor("jude", "gl-puddlebrook", 14, 8, "jude", [run("jude")], {"stage": ["g2", "g3"]}),
     actor("mayor", "gl-puddlebrook", 18, 10, "mayor", [run("mayor")], {"stage": ["g2", "g3"]}),
-    actor("bertram", "gl-puddlebrook", 18, 12, "bertram-hat", [n("Big Bertram Hobb is rolling his shoulders by the well. He looks at Lee's Lantern Launcher. He looks at his own two arms. He pats them, kindly, one at a time.")], {"stage": ["g1", "g2", "g3"]}, "Big Bertram"),
+    actor("bertram", "gl-puddlebrook", 20, 11, "bertram-hat", [n("Big Bertram Hobb is rolling his shoulders by the well. He looks at Lee's Lantern Launcher. He looks at his own two arms. He pats them, kindly, one at a time.")], {"stage": ["g1", "g2", "g3"]}, "Big Bertram"),
     actor("baker", "gl-puddlebrook", 20, 7, "baker", [run("baker")], {"stage": ["g1", "g2", "g3", "g9", "g10"]}),
     actor("fisher", "gl-puddlebrook", 15, 16, "fisher", [run("fisher")], SQUARE),
     actor("mo", "gl-puddlebrook", 22, 12, "mo", [run("mo")], {"stage": ["g1", "g2", "g3"]}),

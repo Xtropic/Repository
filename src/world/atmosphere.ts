@@ -230,7 +230,7 @@ export class Atmosphere {
       const x = tx * TILE, y = ty * TILE;
       if (x < view.x - 16 || x > view.x + view.w || y < view.y - 16 || y > view.y + view.h) continue;
       const h = hash(tx, ty), on = Math.sin(t * (1.4 + h) + h * 40);
-      if (on > 0.82) a.rect(x + Math.floor(h * 12), y + Math.floor(hash(ty, tx) * 12), 2 + Math.floor(h * 3), 1).fill({ color: night ? 0x9ab0e0 : 0xffffff, alpha: (on - 0.82) * 3.5 });
+      if (on > 0.82) a.ellipse(x + 2 + h * 12, y + 1 + hash(ty, tx) * 12, 1 + h * 1.5, 0.4).fill({ color: night ? 0x9ab0e0 : 0xffffff, alpha: (on - 0.82) * 3.5 });
     }
     for (const m of this.motes) {
       const k = m.life / m.max, fade = Math.min(1, m.life * 4) * (1 - k);

@@ -1,3 +1,4 @@
+import "./core/tidy";
 import { townsBack } from "./edition/kingdom";
 import { Game } from "./core/game";
 import { SAVE_PREFIX, SaveStore } from "./core/save";
@@ -72,8 +73,9 @@ async function boot(): Promise<void> {
     const box = cornerCard(), corner = box.style.cssText; let shown = 0, place = "";
     box.innerHTML = "<b>Turn the sound on</b><br>1. Hold the Menu button and turn game controls off.<br>2. Point at this box and press A once.<br>3. Hold Menu again and choose Use game controls.";
     setInterval(() => { // large on the title screen, clear of its choices; after a minute and a half in the game it only comes back for a quarter of a minute at each new place, so it can't stay in the way
-      const title = game.scenes.top instanceof TitleScene, at = scene.map.file.id; if (at !== place) { place = at; shown = Math.min(shown, 75); }
-      if (!padState.used || !audio.blocked || (!title && shown >= 90) || document.getElementById("pad-card")) { box.remove(); return; }
+      const title = game.scenes.top instanceof TitleScene, at = scene.map.file.id; if (at !== place && !at.startsWith("gl-in-")) { place = at; shown = Math.min(shown, 75); } // (a house is not a new place)
+      const clear = title || (game.scenes.top === scene && scene.canWalk() && !scene.panelUp); // never over a menu, a fight or a talk
+      if (!clear || !padState.used || !audio.blocked || (!title && shown >= 90) || document.getElementById("pad-card")) { box.remove(); return; }
       if (!title) shown++;
       box.style.cssText = corner + (title ? ";top:auto;bottom:5vh;max-width:50vw;font-size:3.2vh" : ""); if (!box.isConnected) document.body.append(box);
     }, 1000);

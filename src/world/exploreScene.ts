@@ -845,7 +845,7 @@ export class ExploreScene implements Scene, StoryHost {
     if (raid && this.map.file.id === "thornwick") setTimeout(() => this.raidNow(), 1200);
     if (GODLEE) syncHq(f);
     this.save("auto"); setTimeout(() => this.rebuildWorks(), 0);
-    const must = (l: string): boolean => /grumble|risen up|Armada| is finished\./.test(l) || l === f["kd.lastNews"]; // never left out, however busy the day
+    const must = (l: string): boolean => /grumble|risen up|Armada| is finished\.|^Lee did a bit/.test(l) || l === f["kd.lastNews"]; // never left out, however busy the day
     const told = GODLEE ? out.lines.filter((l, i) => i < 2 || must(l)) : out.lines.slice(0, 3);
     if (raid) return [...back, raid].join(" ");
     if (GODLEE && back.length) return [...back, told.join(" ")].filter(Boolean).join("\n"); // each traveller's postcard or news on its own line, first
@@ -2048,7 +2048,7 @@ export class ExploreScene implements Scene, StoryHost {
       const h = this.bound; if (h) { h.t += dt; if (h.t >= h.d) this.bound = null; }
       for (const n of this.shown) { let [fx, fy] = feetOf(n.sprite.x, n.sprite.y);
         if (h && h.id === n.a.id && h.t < h.d) { const k = h.t / h.d, hops = Math.max(2, Math.round(Math.hypot(h.dx, h.dy) / 40)); fx += h.dx * (1 - k); fy += h.dy * (1 - k) - Math.abs(Math.sin(k * Math.PI * hops)) * 14; } // bounding along to its new place
-        place(n.sprite, n.a.look, fx, fy, "down", false, greyPerson(n.a.id, this.map.file.id, this.flags));
+        place(n.sprite, n.a.look, fx, fy - (n.a.up ?? 0) * (this.figs.get(n.sprite)?.hpx ?? 16), "down", false, greyPerson(n.a.id, this.map.file.id, this.flags)); if (n.a.up) depth[depth.length - 1].k = fy - 0.5;
         const ball = this.figs.get(n.sprite) as (PaintFig & { over?: boolean }) | undefined, rolls = !!this.rail?.turn && this.rail.who === n.a.id; // a ball turns over as it rolls, about its own middle, and never leaves its groove
         if (ball && (rolls || ball.over)) { const r = this.rail, hh = (ball.hpx ?? 16) / 2; let i = 1; if (r) while (i < r.len.length - 1 && r.len[i] < r.at) i++; const a = rolls && r ? (r.at / hh) * (r.pts[i] && r.pts[i][0] < r.pts[i - 1][0] ? -1 : 1) : 0; ball.over = rolls; ball.body.rotation = a; ball.body.position.set(-Math.sin(a) * hh, (Math.cos(a) - 1) * hh); }
         if (n.a.deck) depth[depth.length - 1].k = fy - 18; /* what he stands on is always behind him */ }

@@ -149,7 +149,7 @@ export class LeeArmyScene extends ArmyScene {
     for (const line of this.s.log.splice(0)) this.shout(line, line.startsWith("Here come") ? 0xffb8a0 : 0xffffff);
     if (!live(this.s, "ours").some((c) => c.id === this.sel)) this.sel = live(this.s, "ours")[0]?.id ?? null;
     this.fightTick -= dt * this.speed; if (this.fightTick <= 0 && live(this.s).some((c) => c.engaged > 0.5)) { this.fightTick = 0.55; sfx.swing(); }
-    if (this.s.over && this.step()) { this.s.over = null; this.key = ""; } // the drill isn't done till every step is
+    if (this.s.over && this.step()) this.s.over = null; // the drill isn't done till every step is
     if (this.s.over) { this.phase = "over"; this.overAt = this.clock; this.focus = -1; this.spots = []; this.key = ""; this.banner?.text.destroy(); this.banner = undefined; if (this.s.over === "won") { if (this.sad) this.shout("It's over.", 0xffffff); else { sfx.join(); this.shout("Hooray! We did it!", GOLD); } } else sfx.miss(); }
   }
   /** The council and the result: move between the buttons, A presses, X the other thing a row can do. */

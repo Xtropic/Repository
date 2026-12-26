@@ -112,7 +112,7 @@ export function baseDay(inp: DayInput): DayOutput {
   if (typeof b === "string" && b) {
     const need = BUILDINGS[b].levels[levelOf(f, b) + 1]?.work ?? 0, done = num(f, "base.work") + (skill("build") + (f.brannocBuilder ? 2 : 0) + (GODLEE ? 1 : 0)) * fed; // God Lee: Lee and Nan do a bit themselves, so the first thing goes up before anybody has joined. // Brannoc, off the fighting line after Sallow, runs the works
     if (done >= need) { f[`base.lv.${b}`] = levelOf(f, b) + 1; f["base.build"] = ""; f["base.work"] = 0; lines.push(`The ${BUILDINGS[b].levels[levelOf(f, b)].name.toLowerCase()} is finished.`.replace("The ami", "Ami")); }
-    else { f["base.work"] = Math.round(done * 10) / 10; if (!GODLEE && skill("build") === 0) lines.push(`Nobody is building: the ${BUILDINGS[b].name.toLowerCase()} waits.`); }
+    else { f["base.work"] = Math.round(done * 10) / 10; if (GODLEE && skill("build") === 0) { const n = Math.ceil((need - done) / fed); lines.push(`Lee did a bit of building by himself. The ${BUILDINGS[b].levels[levelOf(f, b) + 1].name.toLowerCase()} needs ${n} more day${n === 1 ? "" : "s"}.`); } else if (!GODLEE && skill("build") === 0) lines.push(`Nobody is building: the ${BUILDINGS[b].name.toLowerCase()} waits.`); }
   }
 
   // crafting at the workshop and the infirmary: each works on its chosen recipe until it is made
