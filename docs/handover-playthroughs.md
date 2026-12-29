@@ -2,7 +2,7 @@
 
 Goal: `tests/e2e/godlee.mjs` and `godlee2.mjs` to `godlee10.mjs` all pass on GitHub, twice in a row, so a player can get
 from the first scene to THE END. Real faults in the game get fixed at the cause, with a unit test. Branch:
-`cloud/playthroughs`, cut from `origin/mac/godlee` (b8d0b8b). Hard cut-off: 5pm on 24 December 2026.
+`cloud/playthroughs`, cut from `origin/mac/project` (b8d0b8b). Hard cut-off: 5pm on 24 December 2026.
 
 ## State when this was written
 

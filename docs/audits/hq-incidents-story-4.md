@@ -59,7 +59,7 @@ No Blockers. The verdict covers these incidents only, not the whole game.
 Each played to its end: Perrin both ways, Joss's job, Minnow owning up, the board. I found no line, toast or notebook step that is only true with the challenge: no bag, patrol, signs, Gilda, Mr Peck, guessing, "noses" or "seals".
 
 ## Rules
-- Against `origin/mac/godlee` (132e2c08): no existing line, toast or choice reworded or removed, in either build.
+- Against `origin/mac/project` (132e2c08): no existing line, toast or choice reworded or removed, in either build.
 - No new line for Lee, Captain Ami, Nan or the family. British English. No hint about Umbrax and Nan, Skye, Kade or Pip.
 - No choice is marked right except the spoon's earned third way. No page errors in any run.
 

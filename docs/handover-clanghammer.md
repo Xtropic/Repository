@@ -1,6 +1,6 @@
 # Handover: Clanghammer as a full city (22 December 2026)
 
-Branch `cloud/clanghammer`. It holds mac/godlee, the city kit with Cloudspire (up to 84c8708), and Clanghammer.
+Branch `cloud/clanghammer`. It holds mac/project, the city kit with Cloudspire (up to 84c8708), and Clanghammer.
 Content: `tools/godlee/city_clanghammer.py` (districts, rooms, people, finds, quests, and its own drawings in `art()`).
 
 ## Done
@@ -41,5 +41,5 @@ Content: `tools/godlee/city_clanghammer.py` (districts, rooms, people, finds, qu
   hen), or their own "Help?" question hides the other quest's step.
 - `spot_on` places story helpers on any cobble or bridge. The lock walk is `steps` so that nobody is put on it.
 - Merging `painted/index.json` and `people/rig.json` needs a merge by key. Don't take one side.
-- The workflow on this branch only plays `city` with `CITY: clanghammer`. Put the full list back before merging to mac/godlee.
+- The workflow on this branch only plays `city` with `CITY: clanghammer`. Put the full list back before merging to mac/project.
 - Nothing may hint at what comes later in the story, and Clanghammer stays optional: the story's own steps there are unchanged.

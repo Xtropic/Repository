@@ -66,7 +66,7 @@ Each played once from its start to a choice (Perrin stays; Minnow owns up; Joss 
 "The trail goes down to the cove" replaces the guess, so Major 1 doesn't arise.
 
 ## Rules
-- Compared with `origin/mac/godlee`: no existing line, toast or choice reworded or removed, in either build.
+- Compared with `origin/mac/project`: no existing line, toast or choice reworded or removed, in either build.
 - No new line for Lee or Captain Ami. Nan's four written notes are as before. British English. No hint about Umbrax and Nan, Skye, Kade or Pip.
 - No timer, dead end or lost progress found. No page errors.
 

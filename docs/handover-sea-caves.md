@@ -41,7 +41,7 @@ place per land (rules for all cloud sessions: `docs/overnight-brief.md`); this i
 - The tide is the flag `gg.tide` (0 low, 1 half, 2 high), set to 2 the first time he reaches the shore.
 - `below` is a new story condition ("less than"); an unset number counts as 0.
 - `collage.py` changed for `cave`, `when` and `flat` pictures. Cloudspire was not repainted to check it is unchanged.
-- The merge of mac/godlee also changed `gl-cs-heights.json` and the Cloudspire art list when rebuilt. I did not look into why.
+- The merge of mac/project also changed `gl-cs-heights.json` and the Cloudspire art list when rebuilt. I did not look into why.
 - Not touched, on purpose: `src/battle/rules.ts` and `battleScene.ts` (the critter session's). Family never fight.
 - The page may hold 512 files. `public-godlee` had 467 before the merge; each map adds two.
 - Public repo: nothing from family-project-private, no photos, no voices.

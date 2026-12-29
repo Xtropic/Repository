@@ -60,7 +60,7 @@ Nothing else was broken by these fixes. The new sign, Joss and Elsie can all be 
 Mr Peck: fits, and "a headache" suits his sign. Gilda, Miss Pettifer, Joss and Elsie fit. Hobday, Marnie and Mrs Reddaway: see 1, 2 and 5.
 
 ## Every new line
-- Against `origin/mac/godlee` (93a13a5a): no existing line, toast or choice reworded or removed, in either build.
+- Against `origin/mac/project` (93a13a5a): no existing line, toast or choice reworded or removed, in either build.
 - None for Lee, Captain Ami, Nan or the family. British English, spelling sound. No hint about Umbrax and Nan, Skye, Kade or Pip.
 - No page errors in any completed run.
 

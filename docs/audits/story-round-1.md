@@ -1,6 +1,6 @@
 # Story audit, round 1 (a script audit)
 
-22 December 2026. Main game read at `0372187` (`mac/godlee` has since gained only two polish documents). Branches read at:
+22 December 2026. Main game read at `0372187` (`mac/project` has since gained only two polish documents). Branches read at:
 cloudspire `1054259`, clanghammer `aec5769`, sunmarch `4563d72`, brave-hypatia (Higglebridge, Tidewhistle) `c688acb`,
 sweet-tesla (Emberglen) `62bf6ba`, sea-caves `2696bcb`, adv-mountain-forest `dbe9116`, adv-mine-ship `6f4908a`,
 keen-ride (volcano, palace) `68ac85b`, adv-ice `18fcf8b`, critters `9f2c905`, playthroughs `1cb480e`.

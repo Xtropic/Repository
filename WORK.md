@@ -3,9 +3,9 @@
 Two accounts share this repo and can't see each other's chats. Git is the meeting point.
 
 ## Rules
-- **MAC** (Pro, heavier share) works on branch `mac/godlee`. **CLOUD** (low on usage: publishing + small fixes) works on `project-thread-5dcv73`.
+- **MAC** (Pro, heavier share) works on branch `mac/project`. **CLOUD** (low on usage: publishing + small fixes) works on `project-thread-5dcv73`.
 - Before a task: `git pull`, change `[ ]` to `[MAC]` or `[CLOUD]` here, then commit and push that claim. When it's pushed and tests pass, change it to `[x]`.
-- Push after every finished task. MAC merges `project-thread-5dcv73` into `mac/godlee` before each push. CLOUD merges `mac/godlee` in before publishing.
+- Push after every finished task. MAC merges `project-thread-5dcv73` into `mac/project` before each push. CLOUD merges `mac/project` in before publishing.
 - **Only CLOUD publishes** the artifact, always from the merged branch.
 - The game's voice lines (`public-godlee/vo/`) and `nothing-left.mp3` are in git since 25 December 2026, with Mathew's permission. Never commit the raw voice samples or family photos. New voice lines: record on the Mac, then commit `public-godlee/vo/`.
 - Each round: `python3 tools/godlee/part1.py`, `npx tsc --noEmit`, `npx vitest run`, `npm run build:godlee`, e2e for the parts touched.
@@ -101,10 +101,10 @@ Reports: family-project-private/project/audits/critters-NN/report.md. Builds: fa
 - 21 Dec, round 02 (ROUND PASS): Critter Book ledger page (every kind: lore, true real-animal fact, where it lives, treat, moves; ??? hints where to look or what to breed); seven personalities that change fights and drills; backstories on the critter card; wild critters get a family move; fight level never above Lee; babies get pet names. Critter fun ~6/10.
 - 21 Dec, rounds 03-10 (round 10 FULL critter audit: ROUND PASS, CRITTERS SHIP, critter fun 6.5/10): critters take no party place, equipped to Lee or a travelling friend, fight beside their owner (join every attack, owner orders their moves), harder fights the more are equipped; Charlee out of battles except one rescue and sniffs out treasure, hats and critters on the map (X); breeding like Dragon Warrior Monsters (parents leave, training passes on, story critters' babies stronger with a gift, 9 secret critters shown as ???); Lee names new critters; hands-on Try it tutorials on critter pages, the first critter fight and the League; Lee's critter walks beside him on the map; old paintings recut, one-bow Tashi, Lee faces foes; more bred-kind paintings.
 - Next: round 11 (built): one-save Charlee and harder fights (Mathew 21 Dec).
-- 22 Dec, round 15 (15e ROUND PASS on c5970b80, branch critters-join, on top of mac/godlee 96464e94): one critter now clearly helps with good timing, three help more but cost more when timing is missed; Hard can be chosen on the opening screen and in Settings, with four fights softened on Hard; long critter lists scroll; the Guide has its own critter pages; the League says when its rings are about to close; Charlee's rescue plays a short bell. All ten critter browser tests passed on GitHub. Not checked: the bell by ear, a real Xbox, touch.
+- 22 Dec, round 15 (15e ROUND PASS on c5970b80, branch critters-join, on top of mac/project 96464e94): one critter now clearly helps with good timing, three help more but cost more when timing is missed; Hard can be chosen on the opening screen and in Settings, with four fights softened on Hard; long critter lists scroll; the Guide has its own critter pages; the League says when its rings are about to close; Charlee's rescue plays a short bell. All ten critter browser tests passed on GitHub. Not checked: the bell by ear, a real Xbox, touch.
 
 ## Notes
-- MAC log, 21 Dec (branch mac/godlee, not yet published; round builds live in family-project-private/builds/round-NN on the Mac):
+- MAC log, 21 Dec (branch mac/project, not yet published; round builds live in family-project-private/builds/round-NN on the Mac):
   - Done and pushed: recruits have their own attributes and levels (Tashi's id is now `tashi`); M3 lighthouse ledger; M17.1 (critter follower hidden), M17.4 (critter moves), M17.5 (critter levels, kennel bonus now real), M17.6 (hidden realms from g100, Greyford on the boat); third travelling friend at training yard level 2, softer foe scaling for bigger parties; M18 first steps: Critter pens and Training pages, 15 wild critter spots with Soft whistle + treats (tools/godlee/critters.py, e2e critters.mjs).
   - Army data is rebuilt with `python3 tools/army/gen.py` (not by part1.py).
   - On the Mac the e2e godlee4/5/6/9 fail at timed walks when the machine is under load (they fail on the unchanged 1b47195 build too); rerun alone on a quiet machine before trusting a failure.

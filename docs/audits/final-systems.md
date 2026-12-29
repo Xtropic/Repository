@@ -2,7 +2,7 @@
 
 **Verdict: SHIP.** The last look by a fresh auditor was a PASS with four small points, all safe to leave. No blockers were found at any stage.
 
-The systems-only version is **`48cf4957`** on `kind-volta-dtjl93`. It starts from `mac/godlee` at `66a03337` and includes `20f9efe3` (the
+The systems-only version is **`48cf4957`** on `kind-volta-dtjl93`. It starts from `mac/project` at `66a03337` and includes `20f9efe3` (the
 narrator's voice). The brief asked for `cloud/final-systems`; this session may only push to the branch it was given, so the work is there instead.
 Anything after this report on that branch is the join rehearsal, not systems work.
 
@@ -20,7 +20,7 @@ Six audits, each by somebody who built none of it, on the packed build with a fa
 | The last fixes, and the first 20 minutes from a new game | PASS, 4 Minors | left |
 
 Type check clean; all unit tests pass in both modes. On GitHub, all 56 jobs passed on `48cf4957`: the build,
-every browser test, and the whole story played from start to end. (The map walk runs only on `mac/godlee`, so it was skipped here.)
+every browser test, and the whole story played from start to end. (The map walk runs only on `mac/project`, so it was skipped here.)
 
 ## Fixed
 

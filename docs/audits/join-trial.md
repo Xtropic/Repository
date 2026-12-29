@@ -1,6 +1,6 @@
 # Join rehearsal: do the four branches make one game?
 
-24 December 2026. **Yes. They join cleanly, and the joined game passes its tests.** The code to take is `01c8b01f`, now the head of `mac/godlee`: the join
+24 December 2026. **Yes. They join cleanly, and the joined game passes its tests.** The code to take is `01c8b01f`, now the head of `mac/project`: the join
 (`d6fbc91e`) and one commit of story fixes made on the Mac. Later commits on this branch only change this report.
 
 **Finished.** Every test in the list has been run on the join, and nothing is failing. Both routes through the whole story pass on `01c8b01f`.
@@ -14,7 +14,7 @@ jobs passed). **The join starts at the next commit, `235dd03f`.** To take the sy
 
 | Branch | Commit |
 |---|---|
-| `mac/godlee` | `93a13a5a` (the new title; includes `132e2c08`), then `01c8b01f` on top of the join |
+| `mac/project` | `93a13a5a` (the new title; includes `132e2c08`), then `01c8b01f` on top of the join |
 | `cloud/playthroughs` | `27215ed1` |
 | `cloud/final-places` | `b2594d4a` |
 | `kind-volta-dtjl93` (systems) | `48cf4957` |
@@ -38,7 +38,7 @@ Types check. The pack check (`node tools/pack.mjs --check`) passes on a `PACK_TE
 Eight old saves open: g5, g9 and g20 were really played on an older build; g40, g57, g64, g70 and g110 were made from a filled-in save.
 Unit tests: 665 and 117 pass on `01c8b01f`, and the old saves open there.
 
-**GitHub ran every test on `d6fbc91e` and all 57 jobs passed** (run 51488688584; the maps job only runs on `mac/godlee`). `01c8b01f` hasn't had a GitHub run.
+**GitHub ran every test on `d6fbc91e` and all 57 jobs passed** (run 51488688584; the maps job only runs on `mac/project`). `01c8b01f` hasn't had a GitHub run.
 
 The table is my own runs, the latest of each; the build column is the commit tested. `ce9dd8cb` came before the lighthouse's last changes, `63dda484`
 before the two fixes above, and `d6fbc91e` before the Mac's story fixes. On `63dda484` two things failed, both from the clashes above and both passing
@@ -135,7 +135,7 @@ Checked in the code of `d6fbc91e` (and `01c8b01f` undoes none of them), and in t
 - The four incidents from a real New Game: the tests set the stage by script.
 - The first auditors didn't play a Critter League match, all ten gulls, or the raid, Part 8 and the ending on screen. The tests play all of these.
 
-## Spoken lines, against `mac/godlee` `93a13a5a`
+## Spoken lines, against `mac/project` `93a13a5a`
 
 Counted from the finished script. `(lighthouse)`, `(places)` and `(playthroughs)` say which branch a line came from;
 `(mac)` is a line `01c8b01f` changed. The 19 to record are the same in `d6fbc91e` and `01c8b01f`.

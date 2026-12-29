@@ -1,6 +1,6 @@
 # Story audit, round 2
 
-22 December 2026. Read at `96464e94` (`mac/godlee`), all parts joined. Creature pictures and critter difficulty are left out, as asked.
+22 December 2026. Read at `96464e94` (`mac/project`), all parts joined. Creature pictures and critter difficulty are left out, as asked.
 
 ## Verdict: DISJOINTED (four faults that break the story, all small to mend)
 

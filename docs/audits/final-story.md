@@ -6,7 +6,7 @@
 
 **ONE GAME, and CLEAR to a child with a pad.** Two auditors who wrote none of it looked at it, one after the other, in the ways the table below says. The first said ONE GAME but not clear, because of two places where Lee could get stuck. Both were mended. The second said ONE GAME and CLEAR.
 
-**The release at `66a03337` does not have these mends.** It still has both of the places where Lee could get stuck, so the next build should be made from `7df910d0` or later. `mac/godlee` had three newer commits at 01:10 UTC on 24 December (the title, the narrator's voice and the build's media). They join with this branch without a clash, but the two together haven't been played here.
+**The release at `66a03337` does not have these mends.** It still has both of the places where Lee could get stuck, so the next build should be made from `7df910d0` or later. `mac/project` had three newer commits at 01:10 UTC on 24 December (the title, the narrator's voice and the build's media). They join with this branch without a clash, but the two together haven't been played here.
 
 The full reports are `story-round-05.md` and `story-round-06.md`.
 

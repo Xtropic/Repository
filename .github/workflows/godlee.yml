@@ -3,7 +3,7 @@ name: God Lee
 # never in the repo, so this build is silent. Screenshots of each test are kept as an artifact for three days.
 on:
   push:
-    branches: [mac/godlee, "c*/**"]
+    branches: [mac/project, "c*/**"]
   workflow_dispatch:
     inputs:
       tests: { description: "Browser tests to run, comma separated (blank: the usual set)", required: false }
@@ -32,9 +32,9 @@ jobs:
         run: |
           # The main game and the joined-up trial run everything. A branch runs the tests it has changed, plus two quick ones,
           # so a dozen branches don't queue for hours; put [full] in the commit message to run them all.
-          if [ -z "$ASKED" ] && [ "$GITHUB_REF_NAME" != "mac/godlee" ] && [ "$GITHUB_REF_NAME" != "cloud/all" ] && [[ "$SAID" != *"[full]"* ]]; then
-            git fetch -q origin mac/godlee
-            ASKED="travel,lighthouse,$(git diff --name-only --diff-filter=AM origin/mac/godlee...HEAD -- tests/e2e | sed -E 's#.*/([^/]+)\.mjs$#\1#' | paste -sd, -)"; export ASKED
+          if [ -z "$ASKED" ] && [ "$GITHUB_REF_NAME" != "mac/project" ] && [ "$GITHUB_REF_NAME" != "cloud/all" ] && [[ "$SAID" != *"[full]"* ]]; then
+            git fetch -q origin mac/project
+            ASKED="travel,lighthouse,$(git diff --name-only --diff-filter=AM origin/mac/project...HEAD -- tests/e2e | sed -E 's#.*/([^/]+)\.mjs$#\1#' | paste -sd, -)"; export ASKED
           fi
           node -e '
             const fs = require("fs"), have = fs.readdirSync("tests/e2e").filter((f) => f.endsWith(".mjs")).map((f) => f.slice(0, -4));
@@ -59,7 +59,7 @@ jobs:
         uses: actions/upload-artifact@v4
         with: { name: "shots-${{ matrix.test }}", path: test-results, retention-days: 3, if-no-files-found: ignore }
   maps: # walks every map of the packed build: no picture missing, nothing asked for that isn't there
-    if: ${{ contains(fromJson('["mac/godlee", "cloud/all", "cloud/pack"]'), github.ref_name) }}
+    if: ${{ contains(fromJson('["mac/project", "cloud/all", "cloud/pack"]'), github.ref_name) }}
     needs: build
     runs-on: ubuntu-latest
     timeout-minutes: 45

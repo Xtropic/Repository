@@ -1,7 +1,7 @@
 # Final places audit, 23 December 2026
 
 Part 2 of 3 of the last overnight audit: every city, town, village and adventure place on the release build.
-Branch `cloud/final-places`, started from `mac/godlee` 66a03337. The game as audited is commit f656522b.
+Branch `cloud/final-places`, started from `mac/project` 66a03337. The game as audited is commit f656522b.
 
 ## Verdict: PASS
 
@@ -15,7 +15,7 @@ No Blockers and no Majors are left. Nobody found a place where Lee can get stuck
 
 None of the auditors built any of it.
 
-**Tests.** TypeScript clean; 657 unit tests pass (17 skipped). Full run on GitHub (run 51434186388, on f656522b): every job passed, among them the whole story played in one go on one save, from the first scene to THE END. The `maps` job, which walks the packed build, only runs on `mac/godlee`, `cloud/all` and `cloud/pack`, so it hasn't run on this work yet.
+**Tests.** TypeScript clean; 657 unit tests pass (17 skipped). Full run on GitHub (run 51434186388, on f656522b): every job passed, among them the whole story played in one go on one save, from the first scene to THE END. The `maps` job, which walks the packed build, only runs on `mac/project`, `cloud/all` and `cloud/pack`, so it hasn't run on this work yet.
 
 ## How it was walked
 

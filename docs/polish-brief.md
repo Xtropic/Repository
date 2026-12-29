@@ -31,7 +31,7 @@ nobody beside him who knows the game. He should always know what to do, enjoy do
 - `cloud/pack` is changing how pictures are loaded. Don't touch loading code.
 
 ## On this Mac
-- Work in your own worktree, on your own branch, cut from `origin/mac/godlee`. Push only there. Merge `origin/mac/godlee` in now and then.
+- Work in your own worktree, on your own branch, cut from `origin/mac/project`. Push only there. Merge `origin/mac/project` in now and then.
 - Full builds with voices aren't needed. One test browser at a time on the whole Mac, through a lock: `until mkdir
   /tmp/godlee-browser.lock 2>/dev/null; do sleep 15; done`, and `rmdir` it straight after, even on failure. Keep turns under 15 minutes.
   Longer or repeated tests go to GitHub, which runs on every push to your branch and keeps pictures as `shots-<test>`.

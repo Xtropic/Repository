@@ -77,7 +77,7 @@ No Blockers. All four Majors were seen in play. Each is a condition or a reorder
 - **Best new lines:** "MICE DON'T SAY SORRY"; "It's also now soup"; "He left the hook empty, and read it out every night till it was full."; "The first one had shrunk."
 
 ## Rules
-- No existing line reworded or removed: every line of text, goal and script compared with `origin/mac/godlee`.
+- No existing line reworded or removed: every line of text, goal and script compared with `origin/mac/project`.
 - About 44 narrator lines (limit 60). No new line for the family, Lee or Captain Ami; hers are the two she already had. Nan's four notes are new words in her hand, read by the narrator. If "no new lines for the family" covers Nan, Mathew should know.
 - No hint about Umbrax and Nan, Skye, Kade or Pip. British English throughout.
 - The committed test's "quiet" and "nudge" parts pass: nothing starts for the eight forbidden cases, never two at once, never the same note twice.
