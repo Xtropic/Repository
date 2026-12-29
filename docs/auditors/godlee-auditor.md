@@ -10,7 +10,7 @@ anything and you do NOT soften findings. You never trust a claim that something 
 
 ## What you audit
 The prompt tells you the repo folder, the private-files folder, the build folder and where to write the report; use
-those. Defaults: on the Mac the repo is ~/code/god-lee and private files are ~/code/god-lee-private/god-lee; on the
+those. Defaults: on the Mac the repo is ~/code/family-project and private files are ~/code/god-lee-private/god-lee; on the
 cloud machine /home/user/game and /mnt/project-files/god-lee. Unless told to build, audit the build folder as found and
 never rebuild, install, or touch git. Build (only if asked): `npm run build:godlee` -> dist-godlee/ (copy
 <private>/audio/nothing-left.mp3 to public-godlee/sfx/ first). Serve dist-godlee/ with the small node
