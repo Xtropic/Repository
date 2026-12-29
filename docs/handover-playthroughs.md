@@ -7,7 +7,7 @@ from the first scene to THE END. Real faults in the game get fixed at the cause,
 ## State when this was written
 
 - All ten tests are rewritten on shared helpers, `tests/e2e/lib/godlee.mjs`. **None of the rewritten tests has a result
-  yet.** Their first run is https://github.com/Xtropic/game/actions/runs/50937968372 (build, types and unit tests passed;
+  yet.** Their first run is https://github.com/Xtropic/Repository/actions/runs/50937968372 (build, types and unit tests passed;
   the ten browser jobs were still running). Read that first.
 - No game code has been changed. No fault in the game has been confirmed. That is not proof there are none.
 - The commit that adds this file says `[skip ci]`, because a push cancels the run in progress on the same branch.
@@ -42,9 +42,9 @@ the order); that looks like the same slow-machine cause but was not looked into.
 
 ## What's next
 
-1. Read the run: `gh run view 50937968372 -R Xtropic/game`, then for a failed job
-   `gh api --allow-escape-sequences repos/Xtropic/game/actions/jobs/<job id>/logs`, and pictures with
-   `gh run download 50937968372 -R Xtropic/game -n shots-<test>`.
+1. Read the run: `gh run view 50937968372 -R Xtropic/Repository`, then for a failed job
+   `gh api --allow-escape-sequences repos/Xtropic/Repository/actions/jobs/<job id>/logs`, and pictures with
+   `gh run download 50937968372 -R Xtropic/Repository -n shots-<test>`.
 2. For each failure decide: test or game. A failed "Lee can't walk from A to B" may be a real blocker for a child; it may
    also be a tile the old test used that was never standable. Check the map before changing either.
 3. Before finishing, put the full list back in `.github/workflows/godlee.yml` (`usual`). It is trimmed to the ten. The
