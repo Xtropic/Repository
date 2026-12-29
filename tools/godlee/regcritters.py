@@ -1,4 +1,4 @@
-"""Cut out and register the paintings of bred critter kinds (painted by god-lee-private/art/critters/genspecies.py).
+"""Cut out and register the paintings of bred critter kinds (painted by family-project-private/art/critters/genspecies.py).
 Each new art/critters/species/<id>.png is cut off its background (cut2.py, rembg), saved as public-godlee/battle/<id>.webp
 and added to public-godlee/battle/index.json, so src/edition/company.ts critterLook draws it (painted facing left).
 Also writes a contact sheet of the new cut-outs on a dark and a light ground to check edges by eye.
@@ -7,7 +7,7 @@ import json, os, subprocess, sys
 from PIL import Image
 
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
-PRIV = os.path.expanduser("~/code/god-lee-private")
+PRIV = os.path.expanduser("~/code/family-project-private")
 SRC = os.path.join(PRIV, "art/critters/species")
 PY = os.path.join(PRIV, ".vo-venv/bin/python")
 CUT = os.path.join(PRIV, "art/critters/cut2.py")

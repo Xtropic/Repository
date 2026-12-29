@@ -1,8 +1,8 @@
-"""Copy approved new recordings (VO_NEW, default ~/code/god-lee-private/vo-v3) into the game's voice folder
+"""Copy approved new recordings (VO_NEW, default ~/code/family-project-private/vo-v3) into the game's voice folder
 public-godlee/vo (private, git-ignored), replacing the old take of the same line. Run before a build."""
 import json, os, shutil
 ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..")
-NEW = os.path.expanduser(os.environ.get("VO_NEW", "~/code/god-lee-private/vo-v3"))
+NEW = os.path.expanduser(os.environ.get("VO_NEW", "~/code/family-project-private/vo-v3"))
 VO = os.path.join(ROOT, "public-godlee", "vo")
 new = json.load(open(os.path.join(NEW, "index.json")))
 idx_path = os.path.join(VO, "index.json"); idx = json.load(open(idx_path))

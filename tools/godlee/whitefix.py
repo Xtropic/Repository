@@ -1,6 +1,6 @@
 """WARNING (round 4 audit, 21 Dec): run on all figures this punched see-through holes in painted white (a goat, a moth wing,
 an armour shoulder, a brow, a sleeve). Use it only on a named file and check the -qc sheet; for new paintings cut with rembg
-(~/code/god-lee-private/art/critters/cut2.py) instead.
+(~/code/family-project-private/art/critters/cut2.py) instead.
 
 Cut leftover white background out of painted cut-outs (Mathew 2026-12-21: "Make sure all the white patches are cut
 out of all the imagery of critters, characters and recruits").
@@ -8,7 +8,7 @@ out of all the imagery of critters, characters and recruits").
 A white patch is a blob of near-pure, FLAT white (background left behind by the cut-out): very bright, almost no
 colour, and almost no shading inside it. Painted white things (fur, shirts, eye whites) have shading, so they stay.
 Blobs that touch the transparent edge, or are enclosed gaps (between an arm and a body), are made transparent with a
-soft one-pixel edge. Originals are backed up to ~/code/god-lee-private/art/white-backup/ before any change.
+soft one-pixel edge. Originals are backed up to ~/code/family-project-private/art/white-backup/ before any change.
 
 Usage: python3 tools/godlee/whitefix.py [--dry] [files...]   (default: every cut-out the game shows)
 Then QC: python3 tools/godlee/whitefix.py --qc <file> writes <file>-qc.png on magenta next to the backup.
@@ -19,7 +19,7 @@ from PIL import Image, ImageFilter
 from scipy import ndimage
 
 ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..")
-BACKUP = os.path.expanduser("~/code/god-lee-private/art/white-backup")
+BACKUP = os.path.expanduser("~/code/family-project-private/art/white-backup")
 args = [a for a in sys.argv[1:] if not a.startswith("--")]
 dry, qc = "--dry" in sys.argv, "--qc" in sys.argv
 

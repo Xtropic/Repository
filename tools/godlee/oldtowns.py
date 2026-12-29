@@ -1,5 +1,5 @@
 """Mends to the two oldest town paintings, Puddlebrook (stallgoods.py calls lane()) and Greyford: the ways out show, and Greyford's houses lose the pale edge
-they were cut out with. Greyford's untouched painting is kept in ~/code/god-lee-private/art/city-backup/greyvillage.
+they were cut out with. Greyford's untouched painting is kept in ~/code/family-project-private/art/city-backup/greyvillage.
     <venv>/python tools/godlee/oldtowns.py"""
 import glob, json, os, shutil, sys
 import numpy as np
@@ -32,7 +32,7 @@ def tiled(im, src):  # a whole picture of the sand at src
 
 
 def greyford():
-    D, KEEP, K = "public-godlee/painted/greyvillage/", os.path.expanduser("~/code/god-lee-private/art/city-backup/greyvillage/"), 128
+    D, KEEP, K = "public-godlee/painted/greyvillage/", os.path.expanduser("~/code/family-project-private/art/city-backup/greyvillage/"), 128
     if not os.path.exists(KEEP): shutil.copytree(D, KEEP)
     im = Image.open(KEEP + "ground.webp").convert("RGB"); sand = (800, 930, 1340, 1015)
     fronts = json.load(open(KEEP + "fronts.json")); at = lambda f: (round(f["x"] * K), round(f["y"] * K)); slab = {}

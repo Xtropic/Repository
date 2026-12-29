@@ -1,10 +1,10 @@
-"""Bread and apples on Puddlebrook's two market stalls, which were painted bare, a whole awning, and a front door for Mrs Gully. Run once on the untouched painting (kept in ~/code/god-lee-private/art/city-backup).
+"""Bread and apples on Puddlebrook's two market stalls, which were painted bare, a whole awning, and a front door for Mrs Gully. Run once on the untouched painting (kept in ~/code/family-project-private/art/city-backup).
     <venv>/python tools/godlee/stallgoods.py"""
 import json, os, shutil
 import numpy as np
 from oldtowns import lane
 from PIL import Image, ImageChops, ImageDraw
-D, KEEP = "public-godlee/painted/puddlebrook/", os.path.expanduser("~/code/god-lee-private/art/city-backup/puddlebrook/")
+D, KEEP = "public-godlee/painted/puddlebrook/", os.path.expanduser("~/code/family-project-private/art/city-backup/puddlebrook/")
 if not os.path.exists(KEEP): os.makedirs(KEEP); [shutil.copy(D + f, KEEP) for f in ("ground.webp", "front7.webp", "front8.webp")]
 if not os.path.exists(KEEP + "front4.webp"): shutil.copy(D + "front4.webp", KEEP)
 im = Image.open(KEEP + "ground.webp").convert("RGB"); G = Image.new("RGBA", im.size, (0, 0, 0, 0)); d = ImageDraw.Draw(G); r = np.random.default_rng(5); INK = (62, 38, 28)

@@ -13,7 +13,7 @@ import numpy as np, soundfile as sf, torch
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.join(HERE, "..", "..")
-REFS = os.environ.get("VO_REFS") or next((p for p in ("/mnt/project-files/god-lee/voices/refs", os.path.expanduser("~/code/god-lee-private/god-lee/voices/refs")) if os.path.isdir(p)), "/mnt/project-files/god-lee/voices/refs")
+REFS = os.environ.get("VO_REFS") or next((p for p in ("/mnt/project-files/god-lee/voices/refs", os.path.expanduser("~/code/family-project-private/project/voices/refs")) if os.path.isdir(p)), "/mnt/project-files/god-lee/voices/refs")
 OUT = os.environ.get("VO_OUT", os.path.join(ROOT, "public-godlee", "vo"))
 STEPS = int(os.environ.get("STEPS", "32"))  # 32 steps: closer to the reference voice (WORK.md M10)
 torch.set_num_threads(os.cpu_count() or 4)

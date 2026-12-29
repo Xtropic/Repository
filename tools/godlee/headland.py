@@ -2,7 +2,7 @@
 
     <venv>/python tools/godlee/headland.py
 
-Takes the finished painting (kept untouched in ~/code/god-lee-private/art/city-backup), paints out the bare squares, lays proper planks on the
+Takes the finished painting (kept untouched in ~/code/family-project-private/art/city-backup), paints out the bare squares, lays proper planks on the
 jetty, and puts everything that stands up on one sheet: the tower and cottage, the lighthouse works, and things that come with each friend who
 takes a chair on the council. Solid things stand only on solid tiles (maps.py: the bench, the washing line and the lamps were given theirs)."""
 import glob, json, os, sys
@@ -11,7 +11,7 @@ from PIL import Image, ImageDraw, ImageFilter
 
 HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, HERE)
 import cityart as A, oldart  # noqa: E401,F401
-D, KEEP, K = "public-godlee/painted/lighthouse/", os.path.expanduser("~/code/god-lee-private/art/city-backup/lighthouse/"), 128  # K: pixels to a tile
+D, KEEP, K = "public-godlee/painted/lighthouse/", os.path.expanduser("~/code/family-project-private/art/city-backup/lighthouse/"), 128  # K: pixels to a tile
 if not os.path.exists(KEEP): os.makedirs(KEEP); [os.replace(f, KEEP + os.path.basename(f)) for f in glob.glob(D + "*")]
 im = Image.open(KEEP + "ground.webp").convert("RGB"); r = np.random.default_rng(3)
 

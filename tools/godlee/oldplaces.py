@@ -353,7 +353,7 @@ def hall(n):  # rooms too big for one screen: more of the same dark masonry roun
 
 def arena():  # a good painting with two torn flags: floor laid over them, then real flags, banners and lamps
     import math, oldart, cityart as A; from PIL import Image, ImageDraw, ImageFilter, ImageOps  # noqa: E401,F401
-    P, keep = "public-godlee/painted/arena/ground.webp", os.path.expanduser("~/code/god-lee-private/art/city-backup/gl-arena.webp")
+    P, keep = "public-godlee/painted/arena/ground.webp", os.path.expanduser("~/code/family-project-private/art/city-backup/gl-arena.webp")
     if not os.path.exists(keep):
         im = Image.open(P).convert("RGB")
         for x, src, w in ((3.02, 4.02, 100), (17.55, 15.9, 165)): im.paste(im.crop((int(src * 100), 302, int(src * 100) + w, 425)), (int(x * 100), 302))

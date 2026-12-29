@@ -1,7 +1,7 @@
 """Fill see-through holes inside a cut-out critter painting (rembg sometimes takes pale fur or wing spots for the
 background). A transparent patch that does not reach the picture's edge, and is small, is painted with the colour of
 the nearest solid pixel. It cannot tell a hole from a real gap (a curled tail, the space under a crab): check each result by eye and keep only the ones that look right. Run with the private venv (needs scipy):
-  ~/code/god-lee-private/.vo-venv/bin/python tools/godlee/fillholes.py public-godlee/battle/gl-loftbuck.webp ..."""
+  ~/code/family-project-private/.vo-venv/bin/python tools/godlee/fillholes.py public-godlee/battle/gl-loftbuck.webp ..."""
 import sys
 import numpy as np
 from PIL import Image

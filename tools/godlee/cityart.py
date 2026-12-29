@@ -845,8 +845,8 @@ def trim(im, D, A, k):
 def join(mid, ways, stairs=(), things=(), src=None, stone=False, rims=False, soft=.05, patch=(), swaps=()):
     """Paints new ways onto a finished painting, where a city joins an old town.
     ways: [(x0, y0, x1, y1)] in tiles, stone: worn stone steps on a buttress of rock; laid with the stones of the path at src (a box in tiles of that same painting), or at a box of its own given fifth;
-    stairs: boxes of stair treads; things: [(picture, x, foot y, width)]. Keeps the untouched original in ~/code/god-lee-private/art/city-backup."""
-    P = "public-godlee/painted"; e = json.load(open(f"{P}/index.json"))[mid]; f = f"{P}/{e['dir']}{e['ground']}"; keep = os.path.expanduser(f"~/code/god-lee-private/art/city-backup/{mid}.webp")
+    stairs: boxes of stair treads; things: [(picture, x, foot y, width)]. Keeps the untouched original in ~/code/family-project-private/art/city-backup."""
+    P = "public-godlee/painted"; e = json.load(open(f"{P}/index.json"))[mid]; f = f"{P}/{e['dir']}{e['ground']}"; keep = os.path.expanduser(f"~/code/family-project-private/art/city-backup/{mid}.webp")
     if not os.path.exists(keep): os.makedirs(os.path.dirname(keep), exist_ok=True); Image.open(f).save(keep, lossless=True)
     im = Image.open(keep).convert("RGBA"); A = e.get("apron", 0); k = im.width / (e["space"][0] / e["S"] + 2 * A); box = lambda b: tuple(int((v + A) * k) for v in b); r = np.random.default_rng(2)
     if rims: im = trim(im, f"{P}/{e['dir']}", A, k)

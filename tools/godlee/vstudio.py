@@ -12,15 +12,15 @@ Every line: 3 takes (seeds 7, 23, 41), each transcribed by VoiceStudio; the take
 Then the house master: per-character matching EQ (voices/house_eq.json from the casting), 80 Hz to 8 kHz, -18 LUFS.
 
 Output: <VO_OUT>/<hash>.mp3 + index.json, the same names the game uses (public-godlee/vo is private and git-ignored).
-Usage: ONLY=rhea,mum,dad VO_OUT=~/code/god-lee-private/vo-v3 .vo-venv/bin/python tools/godlee/vstudio.py   (LIMIT=n for a sample)
+Usage: ONLY=rhea,mum,dad VO_OUT=~/code/family-project-private/vo-v3 .vo-venv/bin/python tools/godlee/vstudio.py   (LIMIT=n for a sample)
 """
 import json, os, re, subprocess, sys, time
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from voices import lines, fnv, excited, envelope  # noqa: E402
 
 VS = "/Applications/VoiceStudio.app/Contents/Resources/cli/voicestudio"
-OUT = os.path.expanduser(os.environ.get("VO_OUT", "~/code/god-lee-private/vo-v3"))
-EQ = json.load(open(os.path.expanduser(os.environ.get("HOUSE_EQ", "~/code/god-lee-private/god-lee/voices/house_eq.json"))))
+OUT = os.path.expanduser(os.environ.get("VO_OUT", "~/code/family-project-private/vo-v3"))
+EQ = json.load(open(os.path.expanduser(os.environ.get("HOUSE_EQ", "~/code/family-project-private/project/voices/house_eq.json"))))
 
 def shift(semis, pace=1.0):
     f = 2 ** (semis / 12)

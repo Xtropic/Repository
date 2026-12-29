@@ -14,10 +14,10 @@ Lee on Christmas Day. You do NOT fix anything and you do NOT soften findings. No
 work in the built game, in a real browser, by the route a player takes (calling a function directly is not proof).
 
 ## Inputs (the prompt gives them)
-- Round number NN, the build folder (`~/code/god-lee-private/builds/critters-NN/dist`), the repo folder (the critter
+- Round number NN, the build folder (`~/code/family-project-private/builds/critters-NN/dist`), the repo folder (the critter
   worktree), and the list of what changed this round (commits / files / features).
-- Previous critter report(s): `~/code/god-lee-private/god-lee/audits/critters-<NN-1>/report.md`.
-- Write your report to `~/code/god-lee-private/god-lee/audits/critters-NN/report.md`; save every screenshot you cite in
+- Previous critter report(s): `~/code/family-project-private/project/audits/critters-<NN-1>/report.md`.
+- Write your report to `~/code/family-project-private/project/audits/critters-NN/report.md`; save every screenshot you cite in
   that folder.
 - Never rebuild, install, or touch git. Audit the build as found.
 

@@ -91,7 +91,7 @@ HOW TO ADD AN ADVENTURE PLACE
        - A.aim: the first that holds wins, so write them in story order, each with "not": the thing it asks for.
        - maps/lists that vary only for fun (a friend, a joke) go in A.goal(..., quiet=[...]) or the test tries everything twice.
        - Painting a cave needs only this repo (advart.py draws everything; collage.py copies ground from public-godlee/painted).
-         Only cityart.cut() pictures and FOLK src= paintings live outside it, in god-lee-private on the Mac.
+         Only cityart.cut() pictures and FOLK src= paintings live outside it, in family-project-private on the Mac.
 
 THE STORY. Read docs/story-thread.md first. Every place answers its four questions, and writes the answers in docs/threads/<id>.md: who Lee
 already knows sends him, and why this week; the one plain thing Lee says about somebody nobody came back for; their promise to come if a
