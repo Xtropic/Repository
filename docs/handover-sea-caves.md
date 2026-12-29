@@ -20,7 +20,7 @@ place per land (rules for all cloud sessions: `docs/overnight-brief.md`); this i
   multiply. Ideas: cache `scene()` by map, states and actors; add more `quiet` flags; test the crate map by itself.
 - "Is painted" fails until the six maps are painted, so the GitHub build stops at the unit tests until then.
 - `FOLK` in `adv_gurgle.py` points at paintings that **do not exist** (lampcrab, clonk, clonk2, pup, sealmum, bat, prof): the
-  jobs never got a turn on the Mac. Prompts are in `family-project-private/art/adventures/gurgle/gen.sh`, which only the Mac has.
+  jobs never got a turn on the Mac. Prompts are in `repository-private/art/adventures/gurgle/gen.sh`, which only the Mac has.
   In the cloud, use `of=` an existing figure with a new hue, `src="public-godlee/battle/<file>.webp"`, or draw them in `advart.py`.
   Ideas: gl-reef-crab for the lamp crabs, glcrab under a drawn bell for Clonk, gl-tide-newt in pale grey for the seals,
   rc-clem with another hue for the Professor.
@@ -44,4 +44,4 @@ place per land (rules for all cloud sessions: `docs/overnight-brief.md`); this i
 - The merge of mac/project also changed `gl-cs-heights.json` and the Cloudspire art list when rebuilt. I did not look into why.
 - Not touched, on purpose: `src/battle/rules.ts` and `battleScene.ts` (the critter session's). Family never fight.
 - The page may hold 512 files. `public-godlee` had 467 before the merge; each map adds two.
-- Public repo: nothing from family-project-private, no photos, no voices.
+- Public repo: nothing from repository-private, no photos, no voices.

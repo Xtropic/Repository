@@ -17,7 +17,7 @@ from PIL import Image
 from scipy import ndimage as ndi
 
 P = "public-godlee/painted"
-SRC = os.environ.get("SRC", os.path.expanduser("~/code/family-project-private/art/surround-backup"))
+SRC = os.environ.get("SRC", os.path.expanduser("~/code/repository-private/art/surround-backup"))
 OUT = os.environ.get("OUT")
 IDX = json.load(open(f"{P}/index.json"))
 rng = np.random.default_rng(5)

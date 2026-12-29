@@ -34,7 +34,7 @@ Content: `tools/godlee/city_clanghammer.py` (districts, rooms, people, finds, qu
 5. Report counts, sizes and the best screenshots.
 
 ## Traps
-- `cityart.join` and collage.py's harvest use an untouched original at `~/code/family-project-private/art/city-backup/gl-clanghammer.webp`, which is only
+- `cityart.join` and collage.py's harvest use an untouched original at `~/code/repository-private/art/city-backup/gl-clanghammer.webp`, which is only
   on the Mac. Elsewhere, make it first: `git show 59ab5f7:public-godlee/painted/clanghammer/ground.webp > <that path>`. Without it a second join
   paints over the first, and lamps and signposts get into every cobbled street. Cloudspire's top town needs the same.
 - In this file's quests, a person who gives one quest and helps in another must have their own quest defined first (Mr Crumble: pies before the

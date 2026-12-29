@@ -28,7 +28,7 @@ KIT = dict(cityart.MADE)  # the city kit's own things, before any place adds to 
 
 Image.MAX_IMAGE_PIXELS = None
 OUT = "public-godlee/painted"
-PROPDIR = cityart.PROPS  # building cut-outs: GODLEE_PROPS=<folder>, else the project files, else ~/code/family-project-private
+PROPDIR = cityart.PROPS  # building cut-outs: GODLEE_PROPS=<folder>, else the project files, else ~/code/repository-private
 PX = 96      # ground pixels per tile in the build
 APRON = 3    # tiles of surrounding land past each border
 RNG = np.random.default_rng(11)
@@ -86,7 +86,7 @@ def harvest():
         d = json.load(open(f"data/maps/{mid}.json")); L = d["legend"]; rows = d["rows"]
         th, tw = len(rows), len(rows[0])
         kinds = [[GROUND_OF.get(L.get(c, "grass"), L.get(c, "grass")) for c in r] for r in rows]
-        first = os.path.expanduser(f"~/code/family-project-private/art/city-backup/{mid}.webp")  # as it was before a city was joined to it (cityart.join): no lamps or stairs in the patches
+        first = os.path.expanduser(f"~/code/repository-private/art/city-backup/{mid}.webp")  # as it was before a city was joined to it (cityart.join): no lamps or stairs in the patches
         if mid in ("gl-clanghammer", "gl-cloudspire") and not os.path.exists(first): print("no clean copy of", mid, "here: its lamps and signs would be printed all over the paving, so its patches are left out"); continue
         img = Image.open(first if os.path.exists(first) else f"{OUT}/{e['dir']}{e['ground']}").convert("RGB")
         A = e.get("apron", 0)
