@@ -19,7 +19,7 @@ await play("godlee3", async ({ fail, shot, flags, choose, go, talk, expect, figh
   await talk(16, 19, "right"); await choose(0);
   await expect("home in Puddlebrook", (s) => s.map === "gl-puddlebrook");
   await shot("home");
-  await talk(17, 11, "up"); await choose(0);
+  await talk(18, 11, "up"); await choose(0); // the Mayor stands a tile further right since 25 December
   if (!(await flags())["chair.mayor"]) fail("the Mayor didn't become herald");
   await go(30, 12, "right");
   await expect("Greyford", (s) => s.map === "gl-greyvillage" && s.stage === "g32");

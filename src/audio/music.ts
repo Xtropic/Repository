@@ -73,8 +73,10 @@ class Engine {
     } catch { this.ctx = null; }
   }
 
-  /** The browser is holding the sound back until it sees a click, a tap or a key. */
-  get blocked(): boolean { return this.on && !this.ran && this.ctx?.state === "suspended" && !document.hidden; }
+  /** The sound is being held back until the browser sees a click, a tap or a key: from the start, or because it stopped later and five seconds of asking haven't brought it back. */
+  get blocked(): boolean { return this.on && !!this.ctx && this.ctx.state !== "running" && !document.hidden && (!this.ran || performance.now() - this.movedAt > 5000); }
+  /** When the sound was last seen moving (performance.now()). */
+  private movedAt = 0;
   /** True once sound can actually be heard (a phone may keep it suspended until a proper tap). */
   get running(): boolean { return this.ctx?.state === "running"; }
   private hiddenPause = false;
@@ -147,10 +149,10 @@ class Engine {
     const a = this.ctx, ms = performance.now(); if (ms - this.checkedAt < 1000) return;
     if (!a) { this.checkedAt = ms; if (this.ran) this.start(); return; } // the last one couldn't be made: try again
     const late = ms - this.checkedAt > 5000, out = new Float32Array(this.ear.fftSize); this.ear.getFloatTimeDomainData(out); this.checkedAt = ms; // the page itself was held up: no verdict this time
-    if (document.hidden) { this.stuck = 0; return; }
+    if (document.hidden) { this.stuck = 0; this.movedAt = ms; return; }
     this.hiddenPause = false;
     if (a.currentTime !== this.heardAt || late) {
-      this.heardAt = a.currentTime; this.stuck = 0; this.ran ||= a.currentTime > 0;
+      this.heardAt = a.currentTime; this.movedAt = ms; this.stuck = 0; this.ran ||= a.currentTime > 0;
       // running, but is anything coming out? One broken number in a filter silences everything after it for good
       this.silent = this.on && this.cur && this.musicLevel > 0 && out.every((x) => x === 0) ? this.silent + 1 : 0;
       if (out.some((x) => !Number.isFinite(x)) || (this.silent >= 8 && ms - this.madeAt > 30000)) this.remake();

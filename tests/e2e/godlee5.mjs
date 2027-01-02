@@ -24,7 +24,7 @@ await play("godlee5", async ({ fail, shot, flags, choose, go, talk, expect, figh
   if ((await flags()).glAsk !== 3) fail("three good questions not counted");
   await go(22, 7, "up"); await army("gl-lavafield"); await fight("gl-vent"); // the two clans march together, then Slag himself
   await expect("the feast", (s) => s.stage === "g55");
-  await talk(23, 5, "right"); await choose(0);
+  await talk(24, 4, "up"); await choose(0); // the lump of lava lies two tiles further up since 25 December
   await expect("end of Part 5, on to Sunmarch", (s) => s.stage === "g60");
   const f = await flags();
   if (!f.glPageSon || !f.glToldNan || !f.glNanCourage || !f.glCapLava) fail("Part 5 flags missing: " + JSON.stringify({ son: f.glPageSon, told: f.glToldNan, courage: f.glNanCourage, cap: f.glCapLava }));

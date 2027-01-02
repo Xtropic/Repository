@@ -70,11 +70,12 @@ async function boot(): Promise<void> {
   if (GODLEE) audio.start(); // straight away where the browser allows it (a new game loads the page afresh, and its first scene has music); otherwise the first press wakes it
   // Edge on an Xbox starts sound only after a click of its own pointer: a controller's buttons don't count there (Lee's Xbox, 24 December)
   if (GODLEE) {
-    const box = cornerCard(), corner = box.style.cssText; let shown = 0, place = "";
+    const box = cornerCard(), corner = box.style.cssText; let shown = 0, place = "", was = false;
     box.innerHTML = "<b>Turn the sound on</b><br>1. Hold the Menu button and turn game controls off.<br>2. Point at this box and press A once.<br>3. Hold Menu again and choose Use game controls.";
     setInterval(() => { // large on the title screen, clear of its choices; after a minute and a half in the game it only comes back for a quarter of a minute at each new place, so it can't stay in the way
       const title = game.scenes.top instanceof TitleScene, at = scene.map.file.id; if (at !== place && !at.startsWith("gl-in-")) { place = at; shown = Math.min(shown, 75); } // (a house is not a new place)
-      const clear = title || (game.scenes.top === scene && scene.canWalk() && !scene.panelUp); // never over a menu, a fight or a talk
+      if (audio.blocked !== was) { was = !was; if (was) shown = Math.min(shown, 45); } // it stopped again later: say so again
+      const clear = title || (game.scenes.top === scene && !scene.panelUp); // never over a menu or a fight; the words of a talk are at the bottom, and the opening is one long talk
       if (!clear || !padState.used || !audio.blocked || (!title && shown >= 90) || document.getElementById("pad-card")) { box.remove(); return; }
       if (!title) shown += 0.2;
       box.style.cssText = corner + (title ? ";top:auto;bottom:5vh;max-width:50vw;font-size:3.2vh" : ""); if (!box.isConnected) document.body.append(box);
