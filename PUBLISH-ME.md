@@ -1,0 +1,127 @@
+# Update the God Lee page
+
+Do exactly these steps and nothing else. Do not build, edit or commit anything.
+
+1. Artifact: https://claude.ai/artifact/QcX6HY7tui1Bbn6RWqjLCi (title "God Lee", public, owned by this account). Call `get_artifact`, note its live version and its `read` value, then call `list_files` and keep that list (the LIVE list).
+2. Check: every path under "Wanted" that is NOT under "Send" must be in the LIVE list. If any is missing, stop, change nothing, and show which.
+3. Work out what to remove: every path in the LIVE list that starts with `assets/` or `packs/` and is not under "Wanted". Never remove anything that starts with `vo/` or `sfx/`.
+4. Make ONE `publish_files` call in patch mode, with `base_version` = the live version, `shared_live` = the `read` value, `artifact_title` = "God Lee", no `title`, and `remove` = the list from step 3. For each path under "Send", `as` is the path shown and `path` is the absolute path of `game/` in this checkout plus that path. If it is too big for one call, send everything except `index.html` first with nothing removed, then `index.html` with the `remove` list, each with the newest `base_version`.
+5. Call `list_files` again: every path under "Wanted" must be there. Say whether it worked, with the new version. If a call is refused, stop and show the exact message. Leave sharing as it is.
+
+## Send
+- assets/BitmapFont-sjr0tlG5.js
+- assets/CanvasRenderer-CSosrVTc.js
+- assets/RenderTargetSystem-3wrgec23.js
+- assets/WebGLRenderer-B4SOoPJm.js
+- assets/WebGPURenderer-D2yZF1X9.js
+- assets/browserAll-C_eFuEiW.js
+- assets/getTexelRangeRects-CxzWrFaX.js
+- assets/index-BpkV7cVx.js
+- assets/webworkerAll-DAZ-rO70.js
+- index.html
+- packs/battle-0-7a5181e8.json
+- packs/battle-1-57baf838.json
+- packs/index-8608246e.json
+- packs/land-gc-ballroom-1-f85a0223.json
+- packs/land-gc-ballroom-2-8e3fe13b.json
+- packs/land-gg-clock-0-20c49a0a.json
+- packs/land-gg-clock-1-15752054.json
+- packs/land-gg-clock-2-6b71b269.json
+- packs/land-gw-old-0-eea5f2b1.json
+- packs/land-gw-old-1-739bb8f0.json
+- packs/land-gw-old-2-b13c43db.json
+- packs/land-gw-old-3-69e2899f.json
+- packs/land-hd-hollow-3-81ea94e0.json
+- packs/land-hd-hollow-4-97f3551c.json
+- packs/land-hs-weigh-3-f410daee.json
+- packs/land-mm-dawn-3-a46fc1ae.json
+- packs/land-mw-dell-1-c91ed3d9.json
+- packs/land-uk-heart-0-a8c3ded2.json
+- packs/land-uk-heart-1-c49a326b.json
+- packs/people-0-40eb9a32.json
+- packs/people-1-c79905af.json
+- packs/people-2-0367b09f.json
+- packs/places-0-a5cbaac6.json
+- packs/places-1-f1b58f3e.json
+- packs/start-0-17dfedad.json
+
+## Wanted
+- assets/BitmapFont-sjr0tlG5.js
+- assets/CanvasRenderer-CSosrVTc.js
+- assets/RenderTargetSystem-3wrgec23.js
+- assets/WebGLRenderer-B4SOoPJm.js
+- assets/WebGPURenderer-D2yZF1X9.js
+- assets/browserAll-C_eFuEiW.js
+- assets/getTexelRangeRects-CxzWrFaX.js
+- assets/index-BpkV7cVx.js
+- assets/webworkerAll-DAZ-rO70.js
+- index.html
+- packs/battle-0-7a5181e8.json
+- packs/battle-1-57baf838.json
+- packs/critters-0-09048424.json
+- packs/index-8608246e.json
+- packs/land-gc-ballroom-0-fad19d52.json
+- packs/land-gc-ballroom-1-f85a0223.json
+- packs/land-gc-ballroom-2-8e3fe13b.json
+- packs/land-gg-clock-0-20c49a0a.json
+- packs/land-gg-clock-1-15752054.json
+- packs/land-gg-clock-2-6b71b269.json
+- packs/land-gg-clock-3-edae733b.json
+- packs/land-gw-old-0-eea5f2b1.json
+- packs/land-gw-old-1-739bb8f0.json
+- packs/land-gw-old-2-b13c43db.json
+- packs/land-gw-old-3-69e2899f.json
+- packs/land-hd-hollow-0-355c0970.json
+- packs/land-hd-hollow-1-c4dbe607.json
+- packs/land-hd-hollow-2-c2cbaf6a.json
+- packs/land-hd-hollow-3-81ea94e0.json
+- packs/land-hd-hollow-4-97f3551c.json
+- packs/land-hs-weigh-0-a0f24aa8.json
+- packs/land-hs-weigh-1-b557a73d.json
+- packs/land-hs-weigh-2-26862419.json
+- packs/land-hs-weigh-3-f410daee.json
+- packs/land-lamproom-0-05ccc4ef.json
+- packs/land-mm-dawn-0-d5c430eb.json
+- packs/land-mm-dawn-1-9f96eef3.json
+- packs/land-mm-dawn-2-093dd4e5.json
+- packs/land-mm-dawn-3-a46fc1ae.json
+- packs/land-mm-dawn-4-ce175780.json
+- packs/land-mw-dell-0-c986425b.json
+- packs/land-mw-dell-1-c91ed3d9.json
+- packs/land-mw-oak-0-9ed8de4e.json
+- packs/land-mw-oak-1-f99dcaca.json
+- packs/land-uk-heart-0-a8c3ded2.json
+- packs/land-uk-heart-1-c49a326b.json
+- packs/land-uk-heart-2-6d28b2fb.json
+- packs/map-0-f072dfbe.json
+- packs/people-0-40eb9a32.json
+- packs/people-1-c79905af.json
+- packs/people-2-0367b09f.json
+- packs/places-0-a5cbaac6.json
+- packs/places-1-f1b58f3e.json
+- packs/portraits-0-d1839b9a.json
+- packs/start-0-17dfedad.json
+- sfx/nothing-left.mp3
+- vo/index.json
+- vo/pack-0-1da79ae4.mp3
+- vo/pack-1-697bc0dc.mp3
+- vo/pack-10-58442005.mp3
+- vo/pack-11-3d343b87.mp3
+- vo/pack-12-7c7701c6.mp3
+- vo/pack-13-3fc6042d.mp3
+- vo/pack-14-205dc625.mp3
+- vo/pack-15-c3d89b30.mp3
+- vo/pack-16-544ae8a6.mp3
+- vo/pack-17-3f1ab88d.mp3
+- vo/pack-18-40f70e4c.mp3
+- vo/pack-19-73f6f65f.mp3
+- vo/pack-2-378da656.mp3
+- vo/pack-20-ab622df7.mp3
+- vo/pack-3-4d893fc2.mp3
+- vo/pack-4-4ceaba0d.mp3
+- vo/pack-5-389f30d8.mp3
+- vo/pack-6-abf308d5.mp3
+- vo/pack-7-42bdd201.mp3
+- vo/pack-8-6c8d56b2.mp3
+- vo/pack-9-b9e17f59.mp3
+- vo/packs.json
